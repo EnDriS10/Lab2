@@ -1,0 +1,7 @@
+versión	objeto	I exp Run 1 (kg·m²)	I exp Run 2 (kg·m²)	I exp MEDIA (kg·m²)	I teórico (kg·m²)	Δ media (%)
+sin corregir	Disco (+ sensor)	1.535e-04 ± 6.9e-06	1.754e-04 ± 2.1e-05	1.638e-04 ± 1.9e-05	1.358e-04	+20.6
+sin corregir	Disco + anillo (+ sensor)	7.462e-04 ± 5.7e-05	8.869e-04 ± 2.3e-04	8.166e-04 ± 1.8e-04	6.024e-04	+35.5
+sin corregir	Anillo solo (disco+anillo − disco)	5.927e-04 ± 5.0e-05	7.191e-04 ± 2.2e-04	6.522e-04 ± 1.6e-04	4.666e-04	+39.8
+corregida (sin fricción)	Disco (+ sensor)	1.431e-04 ± 9.8e-07	1.476e-04 ± 4.3e-06	1.452e-04 ± 3.7e-06	1.358e-04	+6.9
+corregida (sin fricción)	Disco + anillo (+ sensor)	6.589e-04 ± 1.0e-05	6.262e-04 ± 2.7e-05	6.426e-04 ± 2.6e-05	6.024e-04	+6.7
+corregida (sin fricción)	Anillo solo (disco+anillo − disco)	5.158e-04 ± 9.5e-06	4.786e-04 ± 2.9e-05	4.983e-04 ± 2.8e-05	4.666e-04	+6.8

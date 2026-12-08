@@ -1,0 +1,5 @@
+Objeto,I_exp (kg·m²),σ_exp,I_teo (kg·m²),σ_teo,Δ (%),I_exp ajuste global (kg·m²),σ ajuste global,Δ global (%)
+Anillo (= disco+anillo − disco),0.0007191,0.00022284,0.0004666,1.0511e-06,54.114,0.00048187,7.1657e-06,3.2719
+Disco + sensor,0.00017543,2.1188e-05,0.00013583,3.074e-07,29.157,0.0001479,3.8717e-06,8.8887
+Sensor (estimado = exp. disco+sensor − teo. disco),3.9603e-05,2.119e-05,,,,,,
+Disco + anillo + sensor,0.00088693,0.00022879,0.00064203,2.1214e-05,38.145,0.00062977,6.0297e-06,-1.91

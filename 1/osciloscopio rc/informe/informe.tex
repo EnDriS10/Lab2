@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage[dvipsnames]{xcolor}\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,caption,siunitx,float,geometry,hyperref,microtype}
+\geometry{margin=2.4cm}\sisetup{locale=FR}\emergencystretch=2em
+\captionsetup{font=small,labelfont=bf}\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\renewcommand{\abstractname}{Resumen}\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}\renewcommand{\appendixname}{Anexo}
+\graphicspath{{figs/}}\input{numeros}
+\newcommand{\tb}[1]{\begin{center}\small\input{tex/#1}\end{center}}
+\title{\textbf{L1-1 Osciloscopio}\\[2pt]\large Técnicas Experimentales II}
+\author{César Endris Acosta Martínez\\ Grado en Física, Universidad Autónoma de Madrid}
+\date{Diciembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Se estudia un circuito RC ($R=\nR$~k$\Omega$, $C=\nCexp$~nF) con una señal sinusoidal de 1~kHz mediante un osciloscopio y multímetro. Con $\omega RC=\nwRC$ la tensión del condensador va retrasada $82^\circ\pm7^\circ$ (respecto a la entrada) y su amplitud es una fracción $0{,}154\pm0{,}02$ de ella. Variando $C$ entre 0 y 101,5~nF, un ajuste de $V_{0C}/V_{0,in}$ resulta en $\omega R=(\nkrfit)$~nF$^{-1}$, es decir $R=(\nRrfit)$~k$\Omega$, compatible con el valor medido a $\ncompr\,\sigma$ de diferencia. Todas las incertidumbres son $1\sigma$.
+\end{abstract}
+
+\section{Objetivo}
+Medir amplitud, frecuencia, valor medio y fase de señales con un osciloscopio y contrastarlos con un multímetro. Observar la respuesta en amplitud y fase de un circuito RC en régimen estacionario.
+
+\section{Fundamento teórico}
+Para una fuente $V_{in}$, su malla da $V_{in}=V_R+V_C$ y, con $I=C\,dV_C/dt$,
+\begin{equation}RC\,\frac{dV_C}{dt}+V_C=V_{in}.\end{equation}
+En régimen estacionario con $V_{in}=V_{0,in}\sin\omega t$, la solución es $V_C=V_{0C}\sin(\omega t-\delta_C)$ con
+\begin{equation}
+\delta_C=\arctan(\omega RC),\qquad \frac{V_{0C}}{V_{0,in}}=\frac{1}{\sqrt{1+(\omega RC)^2}},\qquad
+\frac{V_{0R}}{V_{0,in}}=\frac{\omega RC}{\sqrt{1+(\omega RC)^2}},\label{eq:rc}
+\end{equation}
+y $V_R=RC\,dV_C/dt$ adelanta a $V_C$ en $90^\circ$, o sea a $V_{in}$ en $90^\circ-\delta_C$. Para $\omega RC\gg1$, $\delta_C\to\pi/2$ y $V_{0C}/V_{0,in}\to1/(\omega RC)\to0$; para $\omega RC\ll1$ el condensador sigue a la fuente. Si la entrada lleva una continua $V_{DC}$ la respuesta del condensador es la suma de la de cada componente: $V_C$ conserva $V_{DC}$ (no circula corriente continua) y $V_R$ tiene valor medio nulo.
+
+\paragraph{Valores eficaces.} Para una sinusoide, $V_{rms}=V_0/\sqrt2$; con componente continua, $V_{rms}^{AC+DC}=\sqrt{V_{DC}^2+V_{rms,AC}^2}$.
+
+\section{Montaje y método}
+Se usan un generador de funciones, un osciloscopio de dos canales, un multímetro, $R=(\nR\pm0{,}01)$~k$\Omega$ (medida) y una caja de capacidades; $C=\nCexp$~nF. La fase se obtiene del desplazamiento temporal $\Delta t$ entre $V_{in}$ y $V_C$: $\delta=\omega\Delta t$.
+\begin{table}[H]\centering\small
+\begin{tabular}{l r l}\toprule Magnitud & Incertidumbre \\\midrule
+Tensión del osciloscopio $V$ & $\pm0{,}1$~V \\
+Capacidad $C$ & $\pm1$~nF a\\
+Desplazamiento $\Delta t$ & $\pm0{,}2$ div \\
+Fase $\delta$ & $\omega\,\sigma_{\Delta t}$ \\
+$V_{0C}/V_{0,in}$ & $\dfrac{V_{0C}}{V_{0,in}}\sqrt{(\sigma_V/V_{0C})^2+(\sigma_V/V_{0,in})^2}$ \\
+\bottomrule\end{tabular}\caption{Criterios de incertidumbre ($1\sigma$). Con $f=1$~kHz, $\omega=\nw$~rad/s.}\end{table}
+\paragraph{Ajustes.} Se ajustan $V_{0C}/V_{0,in}$ y $\delta_C$ frente a $C$ con las ecuaciones~\eqref{eq:rc} usando mínimos cuadrados y los errores experimentales, con un único parámetro $k=\omega R$ (de donde $R=k/\omega$). La calidad se evalúa con $\chi^2$ frente a los $\nu = N - p = 10$ grados de libertad. Para incertidumbres coherentes es de esperar $\chi^2 \approx \nu$ ($\chi^2/\nu \approx 1$). El valor esperado a partir de la resistencia medida es $k=\omega R=\nkteo$~nF$^{-1}$.
+\section{Resultados}
+\subsection{Señales con $C=\nCexp$ nF}
+Con $R=\nR$~k$\Omega$ y $C=\nCexp$~nF, $RC=\nRC$~ms y $\omega RC=\nwRC$, por tanto se puede aproximar al régimen $\omega RC\gg1$. La entrada medida en el osciloscopio es sinusoidal de $V_{0,in}=(5{,}2\pm0{,}1)$~V ($V_{pp}=10{,}4$~V), 1~kHz y sin continua apreciable; el multímetro da 1000~Hz. La Fig.~\ref{fig:sen} muestra las tres señales esperadas y la Tabla~\ref{tab:p1} las compara con lo medido.
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{senales.pdf}\caption{Señales teóricas para $R=\nR$~k$\Omega$, $C=\nCexp$~nF.}\label{fig:sen}\end{figure}
+\begin{table}[H]\centering\tb{tabla_parte1}\caption{Medidas en el osciloscopio frente a la teoría (ec.~\eqref{eq:rc}).}\label{tab:p1}\end{table}
+$V_C$ va retrasada $\Delta t=(228\pm20)$~$\mu$s ($\delta_C=1{,}43\pm0{,}13$~rad $=(82\pm7)^\circ$) frente a $\ndCteo^\circ$ esperados, por lo que entra dentro del margen. $V_R$ adelanta a $V_{in}$ en $(26\pm20)$~$\mu$s, es decir $(9\pm7)^\circ$ (con un error relativo tan grande porque el desplazamiento temporal medido es apenas superior a la resolución de lectura de una subdivisión, $20$~$\mu$s), lo cual concuerda con $90^\circ-\delta_C\approx\ndRteo^\circ$. Las proporciones  $V_{0C}/V_{0,in}=0{,}15\pm0{,}02$ frente a $\nratteo$, y $V_{0R}/V_{0,in}=0{,}95\pm0{,}03$ en relación a $\nratRteo$; la diferencia en $V_{0R}$ ($4{,}95$ frente a $\nVRteo$~V) es de aproximadamente $1{,}5\sigma$. Con $V_{0C}\ll V_{0R}$ casi toda la tensión cae en $R$, como corresponde a $\omega RC\gg1$.
+\paragraph{Osciloscopio frente a multímetro.} El multímetro mide valores eficaces coincidiendo con el osciloscopio (Tabla~\ref{tab:rms}) dentro de $\sim2$--$4\%$. $V_C/V_{in}$ es $0{,}149\pm0{,}003$ con el multímetro y $0{,}154\pm0{,}02$ con el osciloscopio, y $V_R/V_{in}=0{,}980\pm0{,}004$ frente a $0{,}95\pm0{,}03$.La lectura del osciloscopio es más fina para $V_C$ (0,8~V, de solo 8 subdivisiones de 0,1~V), mientras que el multímetro es más fiable para señales grandes y no da fase.
+\begin{table}[H]\centering\tb{tabla_rms}\caption{Valores eficaces teóricos (con $V_{0,in}=5{,}2$~V y las amplitudes de la ec.~\eqref{eq:rc}) y del multímetro.}\label{tab:rms}\end{table}
+
+\subsection{Añadiendo componente continua de 2 V}
+Se añade $V_{DC}=2$~V a la entrada. El osciloscopio da $V_{in}$ con valor medio $2{,}12$~V (máximo $7{,}36$~V, mínimo $-3{,}04$~V, $V_0=5{,}2$~V sin cambio), $V_C$ con valor medio $2{,}12$~V y oscilando entre $1{,}20$ y $2{,}88$~V ($V_0=0{,}8$~V), y $V_R$ con media nula entre $-5{,}04$ y $5{,}12$~V. La continua pasa toda por el condensador. Fase y amplitudes no cambian respecto a la parte anterior ($\Delta t=228$~$\mu$s, $\delta_C=1{,}43$~rad, $V_{0C}/V_{0,in}=0{,}154$).
+
+\begin{table}[H]\centering\tb{tabla_dc}\caption{Multímetro en modos DC, AC y AC+DC, con la entrada de 2~V de continua. }\label{tab:dc}\end{table}
+En la Tabla~\ref{tab:dc} el modo AC+DC coincide con las lecturas DC y AC en las tres señales (4,153~V, 3,57~V y 2,136~V), y la continua de $V_C$ ($2{,}07$~V) iguala a la de la entrada, mientras que la de $V_R$ es nula. La pequeña diferencia entre los 2,12~V del osciloscopio y los 2,07~V del multímetro ($\approx2{,}4\%$) está dentro de la incertidumbre del osciloscopio.
+
+\subsection{Respuesta en función de $C$}
+Se mide $\Delta t$ y $V_{0C}$ para 11 valores de $C$ entre 0 y 101,5~nF (Tabla~\ref{tab:p3}); $V_{0,in}=5{,}2$~V.
+\begin{table}[H]\centering\tb{tabla_parte3}\caption{Medidas con $C$ variable ($\sigma_C=1$~nF, $\sigma_V=0{,}1$~V). $\delta_C=\omega\Delta t$; las dos últimas columnas dan $V_{0C}/V_{0,in}$ medido y teórico con la resistencia medida.}\label{tab:p3}\end{table}
+
+El ajuste de la amplitud (Fig.~\ref{fig:rat}) resulta en $k=(\nkrfit)$~nF$^{-1}$, $R=(\nRrfit)$~k$\Omega$ con $\chi^2=\nchir$ para $\nu=\nnu$; $\chi^2/\nu\approx0{,}8$, lo que indica que la curva teórica sigue las observaciones. frente al valor medido ($k=\nkteo$~nF$^{-1}$) hay una diferencia de $\ncompr\,\sigma$.
+
+\begin{figure}[H]\centering\includegraphics[width=.72\linewidth]{ratio_vs_C.pdf}\caption{Amplitud relativa de $V_C$ frente a $C$. Curva naranja: teoría con $R$ medida; discontinua: ajuste. Abajo, residuos del ajuste.}\label{fig:rat}\end{figure}
+
+Además el ajuste de la fase (Fig.~\ref{fig:del}) da $k=(\nkdfit)$~nF$^{-1}$, $R=(\nRdfit)$~k$\Omega$ con $\chi^2=\nchid$ ($\chi^2/\nu\approx0{,}09$) favorable también ($\ncompd\,\sigma$), pero con error cuatro veces mayor, porque $\Delta t$ se lee con peor precisión (sobre todo con escalas de 250~$\mu$s/div) y $\chi^2/\nu\ll1$ indica que $\sigma_{\Delta t}$ de una subdivisión es algo pesimista. Combinando ambos ajustes se obtiene $k=(\nkcomb)$~nF$^{-1}$ ($R=(\nRcomb)$~k$\Omega$) un valor prácticamente idéntico al tener esta una incertidumbre mucho menor
+
+\begin{figure}[H]\centering\includegraphics[width=.75\linewidth]{delta_vs_C.pdf}\caption{Desfase de $V_C$ frente a $C$. El ajuste (discontinuo) y la teoría con $R$ medida son compatibles con las medidas.}\label{fig:del}\end{figure}
+
+\subsection{Límite $\omega RC\gg1$}
+Para $C\ge40$~nF ($\omega RC\gtrsim2{,}6$), tanto $\pi/2-\delta_C$ como $V_{0C}/V_{0,in}$ siguen la asíntota $1/(\omega RC)$, dibujando rectas por el origen frente a $1/C$ con pendiente $1/k$ (Fig.~\ref{fig:lim}). haciendo un ajuste lineal se obtiene $k=(\nkdlim)$~nF$^{-1}$ y el de la amplitud $k=(\nkrlim)$~nF$^{-1}$, resultados cerca del valor esperado $k=\nkteo$~nF$^{-1}$.
+
+\begin{figure}[H]\centering\includegraphics[width=.82\linewidth]{limite.pdf}\caption{Desviaciones respecto del límite $\omega RC\to\infty$ frente a $1/C$, con ajuste lineal por el origen.}\label{fig:lim}\end{figure}
+
+No obstante, en el extremo inferior del intervalo la aproximación pierde precisión ($1/x$ difiere un $7\%$ de $1/\sqrt{1+x^2}$ para $x=2{,}6$), por lo que el valor de $k$ extraído de la amplitud es solo orientativo. La Tabla~\ref{tab:ajustes} recopila los parámetros obtenidos en todos los ajustes de la práctica.
+
+\begin{table}[H]\centering\tb{tabla_ajustes}\caption{Resumen de ajustes. $k=\omega R$ y $R=k/\omega$.}\label{tab:ajustes}\end{table}
+
+\section{Conclusiones}
+Los resultados experimentales reproducen el comportamiento previsto de un circuito RC ya que la amplitud de la tensión del condensador disminuye y su desfase respecto a la entrada aumenta al incrementar la capacidad. Además añadir una componente continua de $2$~V, esta cae íntegramente en el condensador y es nula en la resistencia.
+
+Al barrer la capacidad $C$, el ajuste de la amplitud relativa $V_{0C}/V_{0,in}$ proporciona $R=(\nRrfit)$~k$\Omega$ ($\chi^2/\nu\approx0{,}8$), en buen acuerdo con el valor medido de $\nR$~k$\Omega$, mientras que el ajuste del desfase arroja $R=(\nRdfit)$~k$\Omega$, también compatible aunque menos preciso por la resolución temporal del osciloscopio. 
+Para capacidades a partir de 40 nF, las desviaciones respecto al límite
+$\delta_C = \pi/2$ y $V_{0C}/V_{0,\mathrm{in}} = 0$ muestran una
+dependencia aproximadamente lineal con $1/C$, como predice la
+aproximación $\omega RC \gg 1$. Los resultados son mejores en amplitud
+que en fase, debido a la mayor incertidumbre de las medidas temporales.
+
+
+\end{document}

@@ -1,0 +1,9 @@
+{"_nota": "Transcrito de las fotos de la hoja de datos (manuscrito). Osciloscopio: lecturas con cursores; multimetro: valores mostrados.",
+ "P1": {"osc": {"V0in_V": 5.2, "Vpp_V": 10.4, "f_Hz": 1000, "DC_V": 0.0}, "mult": {"V0in_equiv_V": 5.14, "f_Hz": 1000, "DC_V": 0.0, "Vrms_V": 3.633}},
+ "P2": {"VC": {"V0_osc_V": 0.8, "dt_us": -228, "delta_deg": -82.08, "Vrms_mult_V": 0.54}, "VR": {"V0_osc_V": 4.95, "dt_us": 26, "delta_deg": 9.36, "Vrms_mult_V": 3.56}},
+ "P5": {"dt_ms": 0.228, "delta_rad": 1.43, "delta_deg": 82.08},
+ "P6": {"VC_over_Vin_osc": 0.154, "VC_over_Vin_mult": 0.149, "VR_over_Vin_osc": 0.952, "VR_over_Vin_mult": 0.98},
+ "P7_osc": {"Vin": {"VDC": 2.12, "V0": 5.2, "max": 7.36, "min": -3.04, "Vpp": 10.2}, "VR": {"VDC": 0.0, "V0": 4.95, "max": 5.12, "min": -5.04, "Vpp": 9.9}, "VC": {"VDC": 2.12, "V0": 0.8, "max": 2.88, "min": 1.20, "Vpp": 1.6}},
+ "P7_mult": {"Vin": {"DC": 2.07, "AC": 3.6, "ACDC": 4.153}, "VR": {"DC": 0.0, "AC": 3.56, "ACDC": 3.57}, "VC": {"DC": 2.07, "AC": 0.522, "ACDC": 2.136}},
+ "P10": {"dt_ms": 0.228, "delta_rad": 1.43, "delta_deg": 82.08},
+ "P11": {"VC_over_Vin_osc": 0.154, "VC_over_Vin_mult": 0.149}}

@@ -1,0 +1,3 @@
+objeto,tau_f_run1_mNm,s_tf1,tau_f_run2_mNm,s_tf2,tau_f_media_mNm,tau_f_std,m_eq_run1_g,m_eq_run2_g,m_eq_media_g,m_eq_std_g,I_run1,I_run2,I_conjunto,s_I_conjunto,tau_f1_conj_mNm,tau_f2_conj_mNm,n
+Disco (+ sensor),0.21957,0.0149,0.49318,0.1103,0.35637,0.19347,1.4937,3.355,2.4243,1.3161,0.00014304,0.0001479,0.00014498,1.6896e-06,0.17047,0.56818,18
+Disco + anillo (+ sensor),0.38284,0.032175,0.88059,0.037814,0.63171,0.35196,2.6043,5.9904,4.2974,2.3943,0.0006619,0.00062977,0.00064761,5.5001e-06,0.46088,0.7819,19

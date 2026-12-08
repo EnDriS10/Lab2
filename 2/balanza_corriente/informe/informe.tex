@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage[dvipsnames]{xcolor}\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,caption,siunitx,float,geometry,hyperref,microtype}
+\geometry{margin=2.4cm}\sisetup{locale=FR}\emergencystretch=2em
+\captionsetup{font=small,labelfont=bf}\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\renewcommand{\abstractname}{Resumen}\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}\renewcommand{\appendixname}{Anexo}\renewcommand{\contentsname}{Índice}
+\graphicspath{{figs/}}\input{numeros}
+\newcommand{\tb}[1]{\begin{center}\small\input{tex/#1}\end{center}}
+\title{\textbf{L2-1 Fuerza de Lorentz: la balanza de corriente}\\[2pt]\large Técnicas Experimentales II}
+\author{César Endris Acosta Martínez\\ Grado en Física, Universidad Autónoma de Madrid}
+\date{Diciembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Se mide la fuerza que ejerce el campo magnético de un imán sobre un conductor con corriente mediante una balanza de precisión. A partir de estas medidas se determina el campo magnético de los imanes con hilo recto y con bobina. Para el hilo, $F(L)$ a $I=4$~A y $F(I)$ a $L=8$~cm son lineales. Un ajuste conjunto $F=BIL$ de las dos series ($\chi^2_{\rm red}=\Jchi$) resulta en $B=(\JB)$~G. Con la bobina de $N=11$ espiras, $F\propto\sin\theta$ y $B=(\BB)$~G. Todas las incertidumbres son $1\sigma$.
+\end{abstract}
+
+\section{Objetivo}
+Medir la fuerza de interacción entre un conductor con corriente y el campo de un imán; verificar $F=ILB\sin\theta$ variando la longitud del hilo, la corriente y el ángulo, y determinar el campo magnético $B$ de los imanes con su incertidumbre.
+
+\section{Fundamento teórico}
+Sobre un hilo de longitud $L$ con corriente $\vec I$ en un campo $\vec B$ actúa la fuerza de Lorentz
+\begin{equation}
+\vec F=L\,\vec I\times\vec B,\qquad |\vec F|=ILB\sin\theta,\label{eq:lorentz}
+\end{equation}
+con $\theta$ el ángulo entre el hilo y $\vec B$. Con el hilo perpendicular a $\vec B$ ($\sin\theta=1$) y $I$, $B$ fijos, $F$ es lineal en $L$ (pendiente $IB$); con $L$ fija, lineal en $I$ (pendiente $LB$).
+
+\paragraph{Bobina orientable.} La bobina tiene $N$ espiras con un lado de longitud $l$ dentro del campo. Las fuerzas sobre los lados restantes se cancelan o son horizontales y no cargan la balanza; los $N$ tramos del lado activo suman fuerzas paralelas, de modo que
+\begin{equation}
+F(\theta)=N\,l\,I\,B\,\sin\theta .\label{eq:ftheta}
+\end{equation}
+La fuerza es máxima en $\theta=\pm90^\circ$ (atracción o repulsión según el signo) y nula en $\theta=0,\,180^\circ$. Si $F$ se representa frente a $\sin\theta$ ha de salir una recta de pendiente $b=NlIB$.
+
+\paragraph{Medida de la fuerza.} La balanza mide la masa aparente del imán: $m_0$ sin corriente y $m$ con corriente. La reacción magnética aparece como diferencia de peso:
+\begin{equation}
+F=g\,(m-m_0),\qquad \Delta F=g\,\Delta(\Delta m).\label{eq:F}
+\end{equation}
+
+\section{Montaje y método}
+Se usan la fuente de alimentación, un multímetro (corriente), un imán sobre la balanza, circuitos de distinta longitud $L$ y una bobina orientable. El circuito se coloca entre los imanes sin tocarlos y con $I\le5$~A. Las masas sin corriente son $m_0=161{,}90$~g para los hilos y $106{,}22$~g para la bobina.
+\begin{table}[H]\centering\small
+\begin{tabular}{l r l}\toprule Magnitud & Valor \\\midrule
+Aceleración $g$ & \SI{9,81}{m/s^2} \\
+Diferencia de masas $\Delta m$ & $\pm$\SI{0,02}{g} \\
+Fuerza $F$ (ec.~\eqref{eq:F}) & $\pm$\SI{\dF}{mN} \\
+Corriente $I$ & $\pm$\SI{0,01}{A} \\
+Longitud del hilo $L$ & $\pm$\SI{0,05}{mm} \\
+Lado de la bobina $l$ & \SI{8}{mm}$\,\pm\,$\SI{0,05}{mm} \\
+Espiras $N$ & 11 \\
+Ángulo $\theta$ & $\pm$\SI{0,5}{\degree}\\ \bottomrule\end{tabular}
+\caption{Incertidumbres ($1\sigma$).}\end{table}
+\paragraph{Ajuste.} Se hace un ajuste de mínimos cuadrados $F=a+bx$. Los errores de $a$ y $b$ salen de la desviación de los residuos y se comprueba con $\chi^2_{\rm red}$ usnado el error instrumental de cada fuerza. El campo y su error combinan en cuadratura el de la pendiente con los de $I$, $L$ o $l$; por ejemplo, $B=b/I$ da $\sigma_B^2=(\sigma_b/I)^2+(b\,\Delta I/I^2)^2$. En la bobina el ángulo añade a cada fuerza el error $b\cos\theta\,\sigma_\theta$ (con $\sigma_\theta$ en radianes) y se combina con $\Delta F$, $\sigma_{F,i}^2=\Delta F^2+(b\cos\theta_i\,\sigma_\theta)^2$.
+
+\section{Resultados}
+\subsection{Imán del hilo recto: longitud y corriente variables}
+\paragraph{Longitud variable.} Se fija $I=(4{,}00\pm0{,}01)$~A y se mide $F$ para $L=1,2,3,4,6,8$~cm (Tabla~\ref{tab:p1}, Fig.~\ref{fig:p1}).
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{fig_p1.pdf}\caption{Fuerza frente a la longitud del hilo a $I=4$~A. Barras: $\Delta F$ instrumental. Los residuos no muestran estructura.}\label{fig:p1}\end{figure}
+La pendiente es $b=(\Lb)$~N/m ($R^2=\LR$) y, con $B=b/I$, $B=(\LB)$~G. La ordenada, $a=(\La)$~mN, es pequeña pero no nula (del orden de un $\Delta F$).
+
+\paragraph{Corriente variable.} Con el hilo más largo, $L=(80{,}00\pm0{,}05)$~mm, se varía $I$ entre 0,5 y 4~A (Fig.~\ref{fig:p2}). El ajuste da $b=(\Ib)$~N/A ($R^2=\IR$) con ordenada $a=(\Ia)$~mN, \emph{compatible con cero} como exige $F=ILB$, y con $B=b/L$:
+\begin{equation}
+B=(\IB)~\mathrm{G}.
+\end{equation}
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{fig_p2.pdf}\caption{Fuerza frente a la corriente con $L=8$~cm: relación lineal con ordenada compatible con cero.}\label{fig:p2}\end{figure}
+
+\paragraph{Ajuste conjunto.} Las dos series miden el mismo imán, así que deben cumplir $F=B\,IL$ con una pendiente $B$ común. Las pendientes difieren porque la de $F(L)$ es sensible a la ordenada, que no es exactamente cero. Ajustando las dos series y fijando el cero, (Fig.~\ref{fig:conj}):
+\begin{equation}
+\boxed{B_{\rm hilo}=(\JB)~\mathrm{G}=(\JBT)~\mathrm{T}},\qquad \chi^2/\text{g.l.}=\Jchitot/\Jdof=\Jchi.
+\end{equation}
+El ajuste con $\chi^2_{\rm red}<1$ indica que de $\Delta F$ viene la dispersión de las $\Jn$ medidas). El error combina el del ajuste con $\Delta I$ y $\Delta L$.
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{fig_conjunto.pdf}\caption{Fuerza frente a $IL$: las dos series caen sobre una misma recta $F=BIL$. Derecha: residuos en unidades de $\Delta F$ (banda gris: $\pm1$).}\label{fig:conj}\end{figure}
+
+\subsection{Imán de la bobina: fuerza frente al ángulo}
+Con la bobina ($N=11$, $l=8$~mm, $I=4$~A) se mide $F$ desde la máxima repulsión ($\theta<0$) hasta la atracción ($\theta>0$), $\theta=-80^\circ\ldots65^\circ$ (Fig.~\ref{fig:p4}).
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_p4.pdf}\caption{Fuerza frente al ángulo: sinusoidal (izquierda), lineal en $\sin\theta$ (centro) y residuos (derecha). $F<0$: repulsión.}\label{fig:p4}\end{figure}
+$F(\theta)$ sigue la forma sinusoidal de la ec.~\eqref{eq:ftheta}. El ajuste lineal en $\sin\theta$, ponderado con el error de balanza y de ángulo ($\sigma_\theta=0{,}5^\circ$), da $b=(\Bb)\times10^{-3}$~N ($R^2=\BR$) y, con $B=b/(NlI)$:
+\begin{equation}
+\boxed{B_{\rm bobina}=(\BB)~\mathrm{G}=(\BBT)~\mathrm{T}}
+\end{equation}
+La respuesta es simétrica, o sea las ramas de atracción ($\theta\ge0$, $B=\Bpos$~G) y de repulsión ($\theta\le0$, $B=\Bneg$~G) coinciden. El intercepto $a=(\Ba)$~mN, es negativo, por ende podemos considerar un cero desplazado $\sim3^\circ$, puesto que vemos que la bobina sufría una repulsión inicial. Ajustando $F=A\sin(\theta-\theta_0)$ resulta $\theta_0=(\Bth)^\circ$ y $B=(\BBA)$~G, que cambia el resultado un $\sim1\,\%$. El $\chi^2_{\rm red}=\BchiA$ con el desfase, sigue siendo mayor que 1, lo que significa que queda dispersión que las incertidumbres ($\Delta F$ y $\sigma_\theta$ ) no explican.
+
+\section{Discusión}
+La Tabla~\ref{tab:ajustes} recopila los parámetros de todas las regresiones lineales junto con el campo magnético de cada caso. El hilo recto y la bobina emplean imanes distintos, por lo que sus valores de $B$ no se comparan entre sí.
+
+\begin{table}[H]
+\centering
+\tb{tab_ajustes.tex}
+\caption{Ajustes lineales y campo magnético.}\label{tab:ajustes}
+\end{table}
+\paragraph{Imán del hilo.} En la Fig.~\ref{fig:resumen}, las pendientes libres de $F(L)$ y $F(I)$ ($\LB$ y $\IB$~G) no coinciden entre sí, mientras que el ajuste conjunto por el origen $F=BIL$ es consistente con todos los puntos ($\chi^2_{\rm red}=\Jchi$). La diferencia se debe a la ordenada no nula de $F(L)$, que desplaza su pendiente. Se tomará entonces el resultado del ajuste conjunto, $B=(\JB)$~G, que incorpora ambos set de datos bajo la relación teórica $F=BIL$.
+
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{fig_resumen_B.pdf}\caption{Campo $B$ de cada imán por método, con su incertidumbre ($1\sigma$).}\label{fig:resumen}\end{figure}
+
+\paragraph{Imán de la bobina.} La simetría atracción/repulsión confirma la dependencia $F\propto\sin\theta$, y la ordenada negativa es compatible con un desfase de $\sim3^\circ$ en el cero del transportador. Aunque propagar el error angular ($\sigma_\theta=0{,}5^\circ$) reduce el $\chi^2_{\rm red}$, este sigue siendo $\Bchi$. Esto se atribuye a una subestimación del error de ángulo real debida al paralaje o a la tensión de los cables al girar la bobina ya que era difícil girarla y mantenerla en los ángulos para medir. También pequeñas pérdidas térmicas provocadas por el calentamiento de la bobina a $I=4$~A  y a efectos de borde del campo magnético al variar la orientación de las espiras.
+
+\section{Conclusiones}
+Usando la balanza de precisión se observaron dependencias lineales de la fuerza magnética con la longitud del conductor $L$, la corriente $I$ y $\sin\theta$. Para el imán del hilo recto, el ajuste conjunto $F=BIL$ proporcionó un campo $B_{\rm hilo}=(\JB)$~G $=(\JBT)$~T con $\chi^2_{\rm red}=\Jchi$. Para el imán de la bobina orientable ($N=11$ espiras) se obtuvo $B_{\rm bobina}=(\BB)$~G $=(\BBT)$~T ($\chi^2_{\rm red}=\Bchi$), junto con un desfase de $\theta_0=(\Bth)^\circ$.
+
+Estos resultados verifican la ley de la fuerza de Lorentz (ecs.~\eqref{eq:lorentz} y~\eqref{eq:ftheta}) y muestran que, en el hilo recto, las incertidumbres instrumentales explican toda la dispersión experimental ($\chi^2_{\rm red}<1$). En la bobina, la ordenada no nula corresponde a un ligero desplazamiento inicial en el cero del transportador cuya corrección modifica $B$ en torno a un $1\,\%$. La dispersión adicional reflejada en $\chi^2_{\rm red}=\Bchi$ se atribuye a los efectos de borde del campo magnético al girar las espiras y principalmente a la rigidez de los cables al fijar cada ángulo, puesto que en general el segundo montaje era más sensible e inestable que el primero.
+
+\appendix\section{Datos}
+\begin{table}[H]\centering\caption{Longitud variable, $I=4$~A, $m_0=161{,}90$~g.}\label{tab:p1}\tb{tab_p1.tex}\end{table}
+\begin{table}[H]\centering\caption{Corriente variable, $L=8$~cm; $B$ puntual $=F/(IL)$.}\tb{tab_p2.tex}\end{table}
+\begin{table}[H]\centering\caption{Ángulo, $m_0=106{,}22$~g.}\tb{tab_p4.tex}\end{table}
+
+\end{document}

@@ -1,0 +1,3 @@
+{"R_nominal_ohm": 10000, "C_nominal_F": 1e-7, "V0_nominal_V": 5.0, "f_Hz": 1000,
+ "R_exp_ohm": 10200, "C_exp_F": 1.015e-7, "V0in_exp_V": 5.2,
+ "sigma_V": 0.1, "sigma_C_nF": 1.0, "div_error": 0.2, "escala_horizontal_us_div_partes12": 100, "VDC_nominal_V": 2.0}

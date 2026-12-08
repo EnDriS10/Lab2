@@ -1,0 +1,13 @@
+objeto	datos	incluye_5g	n	I_media	STD	I_teo	dif_pct
+Disco (+ sensor)	con fricción (sin corregir)	True	10	0.00015826	1.63e-05	0.00013583	16.517
+Disco (+ sensor)	con fricción (sin corregir)	False	9	0.00015354	6.9257e-06	0.00013583	13.04
+Disco (+ sensor)	sin fricción (corregida)	True	10	0.00014287	1.2543e-06	0.00013583	5.183
+Disco (+ sensor)	sin fricción (corregida)	False	9	0.00014313	9.8075e-07	0.00013583	5.3803
+Disco + anillo (+ sensor)	con fricción (sin corregir)	True	10	0.00083506	0.00028598	0.00060243	38.616
+Disco + anillo (+ sensor)	con fricción (sin corregir)	False	9	0.00074625	5.7187e-05	0.00060243	23.873
+Disco + anillo (+ sensor)	sin fricción (corregida)	True	10	0.0006713	4.019e-05	0.00060243	11.432
+Disco + anillo (+ sensor)	sin fricción (corregida)	False	9	0.00065894	9.985e-06	0.00060243	9.3815
+Anillo solo (disco+anillo − disco)	con fricción (sin corregir)	True	10	0.0006768	0.00027012	0.0004666	45.048
+Anillo solo (disco+anillo − disco)	con fricción (sin corregir)	False	9	0.00059271	5.0323e-05	0.0004666	27.026
+Anillo solo (disco+anillo − disco)	sin fricción (corregida)	True	10	0.00052843	4.0913e-05	0.0004666	13.252
+Anillo solo (disco+anillo − disco)	sin fricción (corregida)	False	9	0.00051581	9.5081e-06	0.0004666	10.546
