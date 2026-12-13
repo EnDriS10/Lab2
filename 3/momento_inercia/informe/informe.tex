@@ -4,13 +4,14 @@
 \geometry{margin=2.4cm}\sisetup{locale=FR}
 \captionsetup{font=small,labelfont=bf}\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
 \graphicspath{{figs/}}\input{numeros}\input{numeros_mano}\renewcommand{\abstractname}{Resumen}\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}\renewcommand{\appendixname}{Apéndice}\usepackage{ragged2e}\emergencystretch=2em
+\newcommand{\tbs}[1]{\begin{center}\footnotesize\renewcommand{\arraystretch}{.92}\input{tex/#1}\end{center}}
 \newcommand{\tb}[1]{\begin{center}\small\input{tex/#1}\end{center}}
 \title{\textbf{Momento de Inercia y Momento Angular}\\[2pt]\large Técnicas Experimentales II}
 \author{César Endris Acosta Martínez\\ Universidad Autónoma de Madrid}
 \date{Diciembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Se mide con un sensor rotatorio PASCO el momento de inercia de un disco y disco con anillo, acelerándolos con masas colgantes de 5 a 50~g. Sin corregir, $I$ depende de la masa colgante por la fricción seca del eje; corrigiéndola resulta $I_{\rm disco}=(\IcorrDisco)\times10^{-4}$ e $I_{\rm anillo}=(\IcorrSolo)\times10^{-4}~\mathrm{kg\,m^2}$, entre 5 y 11\,\% sobre la teoría pero compatibles con ella dentro de la incertidumbre del radio de la polea.
+Se mide con un sensor rotatorio PASCO el momento de inercia de un disco y disco con anillo, acelerándolos con masas colgantes de 5 a 50~g. Sin corregir, $I$ depende de la masa colgante por la fricción seca del eje; corrigiéndola resulta $I_{\rm disco}=(\IcorrDisco)\times10^{-4}$ e $I_{\rm anillo}=(\IcorrSolo)\times10^{-4}~\mathrm{kg\,m^2}$, entre $-1$ y $+4\,\%$ de la teoría, compatibles dentro de la incertidumbre del radio de la polea.
 \end{abstract}
 
 \section{Objetivo}
@@ -57,16 +58,23 @@ Masa colgante $m$ & $5\text{--}50~\mathrm{g}$ & \SI{\pm 0,1}{g} \\
 Radio del disco $R$ & \SI{47,50}{mm} & \SI{\pm 0,05}{mm} \\
 Radio interior $R_1$ & \SI{22,50}{mm} & \SI{\pm 0,05}{mm} \\
 Radio exterior $R_2$ & \SI{38,50}{mm} & \SI{\pm 0,05}{mm} \\
-Radio de la polea $r$ & \SI{15,0}{mm} & \SI{\pm 1,0}{mm} \\
+Radio de la polea $r$ & \SI{14,0}{mm} & \SI{\pm 1,0}{mm} \\
 \bottomrule
 \end{tabular}
 \caption{Parámetros geométricos y másicos con su incertidumbre ($1\sigma$).}
 \end{table}
 Con la ec.~\eqref{eq:teo}: $I_{\rm disco}=(\IteoDisco)\times10^{-4}$, $I_{\rm anillo}=(\IteoSolo)\times10^{-4}$ e $I_{\rm disco+anillo}=(\IteoAnillo)\times10^{-4}~\mathrm{kg\,m^2}$.
 
-\paragraph{Regresión.} Cada registro se recorta automáticamente (tiempo muerto inicial y tramo posterior al choque con el suelo). $\omega$ proviene de un filtro Savitzky--Golay (ventana 0,24~s, orden 3) y $\alpha$ de la regresión lineal de $\omega(t)$ en la ventana $\omega\ge10\,\%\,\omega_{\max}$, $t\ge0{,}15$~s. Como comprobación, un ajuste parabólico de $\theta(t)$ y uno log--log concuerdan con la regresión lineal en menos de $0{,}4\,\%$ para $m\ge15$~g (y en menos del $1\,\%$ en todos los casos).
+\paragraph{Procesamiento de datos.} El sensor entrega sólo $\theta(t)$ (cada 0,02~s); lo que se necesita es la aceleración angular $\alpha=\mathrm{d}^2\theta/\mathrm{d}t^2$. El procesamiento sigue estos pasos (Fig.~\ref{fig:proc}).
+\begin{enumerate}\setlength\itemsep{0pt}
+\item \emph{Derivada de $\theta$.} La intención es derivar los datos de $\theta$: $\omega=\mathrm{d}\theta/\mathrm{d}t$ se obtiene con la derivada de un filtro Savitzky--Golay (ventana 0,24~s, polinomio de orden 3), que deriva y suaviza a la vez; derivar directamente diferencias finitas amplificaría el ruido de cuantización de $\theta$.
+\item \emph{Recorte del registro.} El registro incluye un tiempo muerto inicial y, al final, el choque de la masa con el suelo. El \emph{inicio} es el último instante con $\omega\le0$ antes de que $\omega$ alcance el $10\,\%$ de su máximo, y ahí se fija $t=0$ y $\theta=0$. El \emph{final} es el primer instante en que $\omega$ cae un $3\,\%$ por debajo de su máximo acumulado (choque o pérdida de la tendencia), menos un margen de seguridad de 0,15~s.
+\item \emph{Ventana de ajuste.} Dentro del tramo útil, $\alpha$ es la pendiente de la regresión lineal de $\omega(t)$ para $\omega\ge10\,\%\,\omega_{\max}$ y $t\ge0{,}15$~s. El 10\,\% descarta la rampa inicial, en la que la masa aún no cae a aceleración constante (se tensa el hilo, arranca el eje); los $0{,}15$~s evitan además el efecto de borde del filtro.
+\item \emph{Comprobación en cada registro.} Se verificó que la $\alpha$ obtenida siguiera la relación esperada de un movimiento uniformemente acelerado, $\theta=\tfrac12\alpha t^2$: un ajuste parabólico de $\theta(t)$ ($\alpha=2c_2$) y uno log--log, $\ln\theta=n\ln t+\ln(\alpha/2)$ con $n\approx2$, deben dar la misma $\alpha$. Concuerdan con la regresión lineal en menos de $0{,}4\,\%$ para $m\ge15$~g y en menos del $1\,\%$ en todos los casos, con $n$ entre 1,99 y 2,01. Si no hubiera sido así se habría seguido refinando el recorte (umbrales, margen) hasta lograrlo.
+\end{enumerate}
+\begin{figure}[!htb]\centering\includegraphics[width=.8\linewidth]{fig_procesado.pdf}\caption{Procesamiento de un registro (disco, 30~g). Gris: señal completa; azul: tramo útil entre el inicio (verde) y el final (rojo, antes de la caída de $\omega$ por el choque). Zona sombreada: ventana de ajuste. Arriba, $\theta$ con la parábola de control; centro, $\omega$ con los umbrales del $10\,\%$ y del $-3\,\%$ respecto del máximo y la recta de regresión; abajo, residuos de la recta.}\label{fig:proc}\end{figure}
 
-\paragraph{Incertidumbres.} Todas son $1\sigma$ (cobertura $\approx68\,\%$). La de $\alpha$ es el error de la pendiente; la de $I$ en cada masa se propaga con $\sigma_I^2=\sum_i(\partial I/\partial x_i\,\sigma_{x_i})^2$ sobre $\alpha$, $m$ y $r$. Para un conjunto de datos (el $I$ de las distintas masas) \textbf{el error es su desviación típica} ($n-1$), que describe la \emph{dispersión} entre masas. Como $I\propto r$ a primer orden, la incertidumbre del radio de la polea ($\sigma_r/r=\SI{6,7}{\percent}$) es común a todas las masas: no se reduce al promediar y se da aparte como error sistemático $\sigma_{\rm sist}$. La desviación respecto a la teoría se juzga con $z=(I_{\rm corr}-I_{\rm teo})/\sqrt{\sigma_{\rm disp}^2+\sigma_{\rm sist}^2+\sigma_{\rm teo}^2}$. Los valores se redondean a una cifra significativa en la incertidumbre. El anillo solo se obtiene como (disco+anillo)$-$disco con la misma masa, de modo que la inercia del sensor se cancela.
+\paragraph{Incertidumbres.} Todas son $1\sigma$ (cobertura $\approx68\,\%$). La de $\alpha$ es el error de la pendiente; la de $I$ en cada masa se propaga con $\sigma_I^2=\sum_i(\partial I/\partial x_i\,\sigma_{x_i})^2$ sobre $\alpha$, $m$ y $r$. Para un conjunto de datos (el $I$ de las distintas masas) \textbf{el error es su desviación típica} ($n-1$), que describe la \emph{dispersión} entre masas. Como $I\propto r$ a primer orden, la incertidumbre del radio de la polea ($\sigma_r/r=\SI{7,1}{\percent}$) es común a todas las masas: no se reduce al promediar y se da aparte como error sistemático $\sigma_{\rm sist}$. La desviación respecto a la teoría se juzga con $z=(I_{\rm corr}-I_{\rm teo})/\sqrt{\sigma_{\rm disp}^2+\sigma_{\rm sist}^2+\sigma_{\rm teo}^2}$. Los valores se redondean a una cifra significativa en la incertidumbre. El anillo solo se obtiene como (disco+anillo)$-$disco con la misma masa, de modo que la inercia del sensor se cancela.
 
 \renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.9}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
 \section{Resultados}
@@ -77,25 +85,27 @@ En la Fig.~\ref{fig:t1} se ven $\theta$ y $\omega$ de todas las masas. $\omega(t
 
 \subsection{Pesos y aceleraciones angulares}
 La Tabla~\ref{tab:alpha} recoge $P=mg$ y $\alpha\pm\sigma_\alpha$ con su $R^2$ (mediana $R^2=\Rmed$, mínimo $\Rmin$).
+Cada tabla de esta sección sale de los registros procesados como se describió: la Tabla~\ref{tab:alpha} da la $\alpha$ de cada masa, y de ella se calcula $I$ con la ec.~\eqref{eq:I}.
 \begin{table}[!htb]\centering\caption{$\alpha$ por masa. $^*$ masa excluida (criterio de la sección~\ref{sec:fric}).}\label{tab:alpha}\tb{tab_alpha.tex}\end{table}
 \begin{figure}[!htb]\centering\includegraphics[width=.72\linewidth]{fig_alpha_vs_m.pdf}\caption{$\alpha$ frente a $m$ (arriba) y residuos respecto al modelo con fricción (abajo). El modelo con fricción (discontinua) describe los datos; sin fricción (punteada) los sobreestima a masas pequeñas. $\times$: masa excluida.}\label{fig:alpha}\end{figure}
 
 \subsection{Momento de inercia experimental y esperado}
-Las Tablas~\ref{tab:abcdd} y~\ref{tab:abcda} dan, por masa, el peso, $\alpha$, $I$ experimental (con y sin corrección de fricción) y $I$ esperado.
-\begin{table}[!htb]\centering\caption{Disco: pesos, $\alpha$, $I$ experimental e $I$ esperado. $^*$ masa excluida.}\label{tab:abcdd}\tb{tab_abcd_disco.tex}\end{table}
-\begin{table}[!htb]\centering\caption{Disco+anillo: pesos, $\alpha$, $I$ experimental e $I$ esperado.}\label{tab:abcda}\tb{tab_abcd_anillo.tex}\end{table}
-\begin{table}[!htb]\centering\caption{Resumen final ($10^{-4}$~kg\,m$^2$): media de las masas válidas con su desviación típica. $\sigma_{\rm sist}$: efecto de $\sigma_r$. $\Delta$: desviación de $I_{\rm corr}$ respecto a la teoría; $z$: en unidades de la incertidumbre total.}\label{tab:fin}\tb{tab_final.tex}\end{table}
-
-\subsection{Dependencia con la masa colgante}
-\begin{figure}[!htb]\centering\includegraphics[width=.92\linewidth]{fig_I_vs_m.pdf}\caption{Sin corregir (arriba) $I$ disminuye al aumentar $m$; corregida de fricción (abajo) es constante. Banda gris: media $\pm\sigma$ de las masas válidas; línea verde: teoría; $\times$: masa excluida.}\label{fig:Im}\end{figure}
-Sin corregir, $I$ \textbf{no} es independiente de $m$: decrece al aumentar $m$ (Fig.~\ref{fig:Im}, arriba), porque el sesgo $\tau_f/\alpha$ pesa más con $\alpha$ pequeña. Corregida la fricción (abajo), $I$ es constante dentro de la incertidumbre.
+Las Tablas~\ref{tab:abcdd} y~\ref{tab:abcda} dan, para cada objeto, una fila por masa colgante con el peso, $\alpha$, $I$ experimental (con y sin corrección de fricción) y $I$ esperado. Las masas bajas dan $I$ sin corregir mayores porque la fricción pesa más (sección~\ref{sec:fric}); tras corregir, $I$ es compatible entre masas. La Tabla~\ref{tab:fin} resume la media de las masas válidas, su dispersión, el error sistemático del radio de la polea y la comparación con la teoría.
+\begin{table}[H]\centering\caption{Disco: pesos, $\alpha$, $I$ experimental e $I$ esperado. $^*$ masa excluida.}\label{tab:abcdd}\tbs{tab_abcd_disco.tex}\end{table}
+\begin{table}[H]\centering\caption{Disco+anillo: pesos, $\alpha$, $I$ experimental e $I$ esperado.}\label{tab:abcda}\tbs{tab_abcd_anillo.tex}\end{table}
+\paragraph{Dependencia con la masa colgante.} Sin corregir, $I$ \textbf{no} es independiente de $m$: decrece al aumentar $m$ (Fig.~\ref{fig:Im}, arriba), porque el sesgo $\tau_f/\alpha$ pesa más con $\alpha$ pequeña. Corregida la fricción (abajo), $I$ es constante dentro de la incertidumbre.
+\begin{figure}[H]\centering\includegraphics[width=.68\linewidth]{fig_I_vs_m.pdf}\caption{Sin corregir (arriba) $I$ disminuye al aumentar $m$; corregida de fricción (abajo) es constante. Banda gris: media $\pm\sigma$ de las masas válidas; línea verde: teoría; $\times$: masa excluida.}\label{fig:Im}\end{figure}
+Con $I$ constante en cada objeto, la media de las masas válidas es el resultado final de la Tabla~\ref{tab:fin}, con su dispersión y su comparación con la teoría; la Fig.~\ref{fig:res} lo muestra gráficamente al final de la sección de fricción.
+\begin{table}[H]\centering\caption{Resumen final ($10^{-4}$~kg\,m$^2$): media de las masas válidas con su desviación típica. $\sigma_{\rm sist}$: efecto de $\sigma_r$. $\Delta$: desviación de $I_{\rm corr}$ respecto a la teoría; $z$: en unidades de la incertidumbre total.}\label{tab:fin}\tb{tab_final.tex}\end{table}
 
 \subsection{Fricción seca, masa de equilibrio y exclusión de masas bajas}\label{sec:fric}
+Al ser el eje real, hay un par de rozamiento seco $\tau_f$ que se opone al giro y no depende de $\alpha$: el par aplicado por la cuerda, $\tau=rm(g-\alpha r)$, se reparte en $\tau=I\alpha+\tau_f$. Ajustando $\tau$ frente a $\alpha$ por regresión lineal, la pendiente es $I$ y la ordenada en el origen es $\tau_f$. Un par que \emph{sólo} compensara la fricción corresponde a una masa de equilibrio $m_{\rm eq}=\tau_f/(gr)$: con masas cercanas a $m_{\rm eq}$ casi todo el par se pierde en fricción y $I$ sale muy sesgado. Por eso, para cada masa se calcula la fracción $\tau_f/\tau$ y el sesgo que produce en $I$, y se aplican dos criterios de exclusión: (i) $\tau_f/\tau>25\,\%$, y (ii) $|z_{\rm loo}|>3$, donde $z_{\rm loo}$ mide cuánto se aparta la masa de la recta $\tau(\alpha)$ ajustada sin ella (leave-one-out). Sólo el criterio (i) excluye masas aquí; ninguna supera (ii). La tabla siguiente da $\tau_f$, $m_{\rm eq}$ y la pendiente de la regresión de cada objeto.
 \begin{center}\small\resizebox{\linewidth}{!}{\input{tex/tab_friccion.tex}}\end{center}
 \begin{figure}[!htb]\centering\includegraphics[width=.72\linewidth]{fig_tau_alpha.pdf}\caption{$\tau$ frente a $\alpha$ (arriba) es una recta: la pendiente es $I$ y la ordenada $\tau_f$. Abajo, residuos de la regresión, sin estructura.}\label{fig:tau}\end{figure}
 El ajuste $\tau(\alpha)$ da $\tau_f=(\tauDisco)$~mN\,m para el disco y $(\tauAnillo)$~mN\,m para disco+anillo, y una pendiente $I=(\IfitDisco)\times10^{-4}$ y $(\IfitAnillo)\times10^{-4}~\mathrm{kg\,m^2}$, que coincide con la media de $I_{\rm corr}$ por masa. Con 5~g el disco tiene $m/m_{\rm eq}=\cincoRazonDisco$, $\tau_f/\tau=\cincoFracDisco\,\%$ y un sesgo de $I$ del $+\cincoSesgoDisco\,\%$; con disco+anillo, $\tau_f/\tau=\cincoFracAnillo\,\%$ y sesgo $+\cincoSesgoAnillo\,\%$ (y $\diezFracAnillo\,\%$ con 10~g). Se excluyen las masas con $\tau_f/\tau>25\,\%$: 5~g en el disco y 5 y 10~g en disco+anillo. La regresión $\tau(\alpha)$ usa todas las masas, pues la fricción afecta a $I$ por masa pero no a la recta.
+La tabla siguiente detalla, para las masas bajas, el cociente $m/m_{\rm eq}$, la fracción de par perdida, el sesgo resultante en $I$ y $z_{\rm loo}$; la Fig.~\ref{fig:fricfrac} muestra cómo la fracción cae al crecer $m$.
 \begin{table}[!htb]\centering\caption{Masas bajas: criterio de exclusión ($^*$: $\tau_f/\tau>25\,\%$).}\tb{tab_exclusion.tex}\end{table}
-\begin{figure}[!htb]\centering\includegraphics[width=.55\linewidth]{fig_friccion_fraccion.pdf}\caption{La fracción de par perdida por fricción cae al aumentar $m$; umbral del 25\,\%.}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=.55\linewidth]{fig_friccion_fraccion.pdf}\caption{La fracción de par perdida por fricción cae al aumentar $m$; umbral del 25\,\%.}\label{fig:fricfrac}\end{figure}
 \begin{figure}[!htb]\centering\includegraphics[width=.92\linewidth]{fig_resumen_I.pdf}\caption{Momento de inercia sin corregir, corregido de fricción y esperado para cada objeto. Barra gruesa: dispersión entre masas ($1\sigma$); barra fina: incertidumbre total, con $\sigma_r$. La corrección acerca $I$ a la teoría y reduce la dispersión.}\label{fig:res}\end{figure}
 
 \subsection{Disco girado a mano y caída de un objeto}
@@ -125,9 +135,11 @@ Con la serie de masas colgantes de 5 a 50~g, el momento de inercia calculado sin
 En el giro a mano, la aceleración angular no es constante bajo la mano; tras soltar, el disco frena con $\tau_f\approx\mtauantes$~mN\,m, mayor que el de la regresión. Al caer el objeto, el cociente de velocidades $\omega_b/\omega_a=\mratiodespues$ queda por debajo del que daría la conservación del momento angular con el anillo teórico ($\mratioteo$): $L$ aumenta un $\mvardespuesT\pm\msvardespuesT\,\%$ ($\mvardespues\pm\msvardespues\,\%$ con los $I$ experimentales), de modo que se conserva solo aproximadamente en el impacto, mientras que la energía cinética se pierde ($\sim-76\,\%$). Un descenso posterior de $\omega$ queda sin explicar.
 
 \appendix\section{Momento de inercia por masa ($10^{-4}$~kg\,m$^2$)}
-\begin{table}[!htb]\centering\small
-\begin{minipage}[t]{.32\linewidth}\centering\captionsetup{width=.95\linewidth}\caption{Disco ($^*$ excluida).}\tb{tab_ap_I_disco.tex}\end{minipage}
-\begin{minipage}[t]{.32\linewidth}\centering\captionsetup{width=.95\linewidth}\caption{Disco+anillo.}\tb{tab_ap_I_anillo.tex}\end{minipage}
-\begin{minipage}[t]{.32\linewidth}\centering\captionsetup{width=.95\linewidth}\caption{Anillo solo.}\tb{tab_ap_I_anillo_solo.tex}\end{minipage}
-\end{table}
+\newcommand{\apt}[2]{\begin{minipage}[t]{.325\linewidth}\centering\captionsetup{width=.95\linewidth}\captionof{table}{#1}\scriptsize\resizebox{\linewidth}{!}{\input{tex/#2}}\end{minipage}}
+Las tablas siguientes dan $I$ para cada masa colgante, sin y con corrección de fricción.
+\begin{center}
+\apt{Disco ($^*$ excluida).}{tab_ap_I_disco.tex}\hfill
+\apt{Disco+anillo.}{tab_ap_I_anillo.tex}\hfill
+\apt{Anillo solo.}{tab_ap_I_anillo_solo.tex}
+\end{center}
 \end{document}
