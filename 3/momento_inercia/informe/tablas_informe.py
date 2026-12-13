@@ -85,6 +85,7 @@ x = d[(d.masa_g == 10) & (d.objeto == 'anillo')].iloc[0]; mac('diezFracAnillo', 
 Is, sIs = RS['disco']['Ic'] - TEO['disco'], math.hypot(RS['disco']['stot'], 0)
 mac('Isensor', fe(Is, sIs, 1e-6, False))
 r_necesario = R * TEO['disco'] / RS['disco']['Ic'] * 1e3; mac('rNecDisco', f'{r_necesario:.1f}'.replace('.', ','))
+mac('sigRrel', f'{SR/R*100:.1f}'.replace('.', ','))
 mac('rNecAnillo', f'{R * TEO["anillo"] / RS["anillo"]["Ic"] * 1e3:.1f}'.replace('.', ','))
 used = d[~d.excl]; mac('Rmin', f'{d.r2.min():.4f}'); mac('Rmed', f'{d.r2.median():.5f}'); mac('nReg', str(len(d))); mac('nUsados', str(len(used)))
 (BASE / 'informe' / 'numeros.tex').write_text(coma('\n'.join(f'\\newcommand{{\\{k}}}{{{v}}}' for k, v in M.items()) + '\n'), encoding='utf-8')

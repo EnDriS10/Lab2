@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797191619.94868 "c:/_Stuff/FFisica/2do/Lab/Hechas/3/momento_inercia/informe/informe.tex" "informe.pdf" "informe" 1797191621.53513 0
+["pdflatex"] 1797192130.34838 "c:/_Stuff/FFisica/2do/Lab/Hechas/3/momento_inercia/informe/informe.tex" "informe.pdf" "informe" 1797192132.10938 0
   "C:/Users/cesar/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796388996 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/cesar/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1796388892 13407174 405ac6c8a8ddafb337b9bc4d63b5d8ba ""
   "C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
@@ -137,7 +137,7 @@
   "C:/Users/cesar/AppData/Local/Programs/MiKTeX/tex/latex/translations/translations.sty" 1644048522 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "C:/Users/cesar/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/cesar/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "c:/_Stuff/FFisica/2do/Lab/Hechas/3/momento_inercia/informe/informe.tex" 1797191617 20525 2231e7d7c8e9f31f9be4a1cb6062d36d ""
+  "c:/_Stuff/FFisica/2do/Lab/Hechas/3/momento_inercia/informe/informe.tex" 1797192129 20525 49c3f3bd6846050f37f23769226cb486 ""
   "figs/fig_I_vs_m.pdf" 1797187830 37730 fcf9132848cca5b29efbd3d99c62117a ""
   "figs/fig_alpha_vs_m.pdf" 1797187824 31645 09bafa0a30b1a3bdfeef380a2061ced9 ""
   "figs/fig_friccion_fraccion.pdf" 1797187830 18307 f78bff25e0ac3ade55d3f9e59a0fc0c8 ""
@@ -147,9 +147,9 @@
   "figs/fig_resumen_I.pdf" 1797187829 24176 bc2dd7f78d6cad0fcd5c42bb386c255b ""
   "figs/fig_tau_alpha.pdf" 1797187830 33843 433538a038c24edbc784731659b50b50 ""
   "figs/fig_theta_omega.pdf" 1797187827 34268 d46848b1f604603382d7eaf7f39555e2 ""
-  "informe.aux" 1797191621 11567 e7077d125293fccebd93481d0f1bac88 "pdflatex"
-  "informe.out" 1797191621 2505 8faca3137fdd4070f5ce399618e9d1f3 "pdflatex"
-  "informe.tex" 1797191617 20525 2231e7d7c8e9f31f9be4a1cb6062d36d ""
+  "informe.aux" 1797192131 11567 e7077d125293fccebd93481d0f1bac88 "pdflatex"
+  "informe.out" 1797192131 2505 8faca3137fdd4070f5ce399618e9d1f3 "pdflatex"
+  "informe.tex" 1797192129 20525 49c3f3bd6846050f37f23769226cb486 ""
   "numeros.tex" 1797187822 1538 db1a2c6a619df6358b56c452f0232c8f ""
   "numeros_mano.tex" 1797187822 1420 d89020a8e6030b429c8e97247b24e40b ""
   "tex/tab_abcd_anillo.tex" 1797187823 1194 a098bbb43c4dc6878f2930e06d2a298f ""
