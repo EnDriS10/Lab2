@@ -5,16 +5,16 @@
 \captionsetup{font=small,labelfont=bf}\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
 \graphicspath{{figs/}}\input{numeros}\input{numeros_mano}\renewcommand{\abstractname}{Resumen}\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}\renewcommand{\appendixname}{Apéndice}\usepackage{ragged2e}\emergencystretch=2em
 \newcommand{\tb}[1]{\begin{center}\small\input{tex/#1}\end{center}}
-\title{\textbf{Momento de inercia y momento angular}\\[2pt]\large Práctica L3-1 -- Técnicas Experimentales II}
-\author{César Endris Acosta Martínez\\ Grado en Física, Universidad Autónoma de Madrid}
+\title{\textbf{Momento de Inercia y Momento Angular}\\[2pt]\large Técnicas Experimentales II}
+\author{César Endris Acosta Martínez\\ Universidad Autónoma de Madrid}
 \date{Diciembre de 2026}
 \begin{document}\maketitle
 \begin{abstract}
-Se mide con un sensor rotatorio PASCO el momento de inercia de un disco y de un disco con anillo, acelerándolos con masas colgantes de 5 a 50~g. Sin corregir, $I$ depende de la masa colgante por la fricción seca del eje; corrigiéndola resulta $I_{\rm disco}=(\IcorrDisco)\times10^{-4}$ e $I_{\rm anillo}=(\IcorrSolo)\times10^{-4}~\mathrm{kg\,m^2}$, entre 5 y 11\,\% sobre la teoría pero compatibles con ella dentro de la incertidumbre del radio de la polea. Además, al caer un objeto sobre el disco girando, el momento angular se conserva en el impacto ($\mvardespuesT\pm\msvardespuesT\,\%$ con el anillo teórico).
+Se mide con un sensor rotatorio PASCO el momento de inercia de un disco y disco con anillo, acelerándolos con masas colgantes de 5 a 50~g. Sin corregir, $I$ depende de la masa colgante por la fricción seca del eje; corrigiéndola resulta $I_{\rm disco}=(\IcorrDisco)\times10^{-4}$ e $I_{\rm anillo}=(\IcorrSolo)\times10^{-4}~\mathrm{kg\,m^2}$, entre 5 y 11\,\% sobre la teoría pero compatibles con ella dentro de la incertidumbre del radio de la polea.
 \end{abstract}
 
 \section{Objetivo}
-Determinar el momento de inercia $I$ de un disco y de un anillo, compararlo con el valor teórico, estudiar si $I$ depende de la masa colgante empleada, y analizar el movimiento del disco girado a mano y tras la caída de un objeto sobre él (conservación del momento angular).
+Determinar el momento de inercia $I$ de un disco y anillo. Analizar la relación $I$ con la masa colgante empleada y el movimiento del disco girado a mano y tras la caída de un objeto sobre él (conservación del momento angular).
 
 \section{Fundamento teórico}
 Para un sólido rígido que gira en torno a un eje fijo, $\tau=I\alpha$ y el momento angular es $L=I\omega$, con $\mathrm{d}L/\mathrm{d}t=\tau_{\rm ext}$. Los momentos de inercia teóricos son
@@ -45,16 +45,26 @@ La energía cinética \emph{no} se conserva (choque inelástico: se disipa en el
 
 \section{Montaje y método}
 El sensor rotatorio PASCO registra $\theta(t)$ a 50~Hz (resolución 0,004~rad). El disco se monta sobre el eje y el anillo sobre el disco. La masa cuelga del hilo, enrollado en la polea de radio $r$.
-\begin{table}[H]\centering\small
-\begin{tabular}{l r l}\toprule Magnitud & Valor & Origen de la incertidumbre\\\midrule
-Masa del disco $M_d$ & \SI{120,4(1)}{g} & resolución de la balanza\\ Masa del anillo $M_a$ & \SI{469,3(1)}{g} & ídem\\
-Masa colgante $m$ & $5$--$50$ g ($\pm0{,}1$~g) & ídem\\
-Radio del disco $R$ & \SI{47,50(5)}{mm} & diámetro con resolución 0,1~mm\\ Radio interior $R_1$ & \SI{22,50(5)}{mm} & ídem\\
-Radio exterior $R_2$ & \SI{38,50(5)}{mm} & ídem\\ Radio de la polea $r$ & \SI{15,0(10)}{mm} & estimación (hilo enrollado)\\ \bottomrule\end{tabular}
-\caption{Parámetros geométricos y másicos, con su incertidumbre ($1\sigma$) y su justificación.}\end{table}
-Con la ec.~\eqref{eq:teo}: $I_{\rm disco}=(\IteoDisco)\times10^{-4}$, $I_{\rm anillo}=(\IteoSolo)\times10^{-4}$ e $I_{\rm disco+anillo}=(\IteoAnillo)\times10^{-4}~\mathrm{kg\,m^2}$.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{l r r}
+\toprule
+Magnitud & Valor & Incertidumbre ($1\sigma$) \\
+\midrule
+Masa del disco $M_d$ & \SI{120,4}{g} & \SI{\pm 0,1}{g} \\
+Masa del anillo $M_a$ & \SI{469,3}{g} & \SI{\pm 0,1}{g} \\
+Masa colgante $m$ & $5\text{--}50~\mathrm{g}$ & \SI{\pm 0,1}{g} \\
+Radio del disco $R$ & \SI{47,50}{mm} & \SI{\pm 0,05}{mm} \\
+Radio interior $R_1$ & \SI{22,50}{mm} & \SI{\pm 0,05}{mm} \\
+Radio exterior $R_2$ & \SI{38,50}{mm} & \SI{\pm 0,05}{mm} \\
+Radio de la polea $r$ & \SI{15,0}{mm} & \SI{\pm 1,0}{mm} \\
+\bottomrule
+\end{tabular}
+\caption{Parámetros geométricos y másicos con su incertidumbre ($1\sigma$).}
+\end{table}
 
-\paragraph{Procesado.} Cada registro se recorta automáticamente (tiempo muerto inicial y tramo posterior al choque con el suelo). $\omega$ proviene de un filtro Savitzky--Golay (ventana 0,24~s, orden 3) y $\alpha$ de la regresión lineal de $\omega(t)$ en la ventana $\omega\ge10\,\%\,\omega_{\max}$, $t\ge0{,}15$~s. Como comprobación, un ajuste parabólico de $\theta(t)$ y uno log--log concuerdan con la regresión lineal en menos de $0{,}4\,\%$ para $m\ge15$~g (y en menos del $1\,\%$ en todos los casos).
+Con la ec.~\eqref{eq:teo}: $I_{\rm disco}=(\IteoDisco)\times10^{-4}$, $I_{\rm anillo}=(\IteoSolo)\times10^{-4}$ e $I_{\rm disco+anillo}=(\IteoAnillo)\times10^{-4}~\mathrm{kg\,m^2}$.
+\paragraph{Regresión.} Cada registro se recorta automáticamente (tiempo muerto inicial y tramo posterior al choque con el suelo). $\omega$ proviene de un filtro Savitzky--Golay (ventana 0,24~s, orden 3) y $\alpha$ de la regresión lineal de $\omega(t)$ en la ventana $\omega\ge10\,\%\,\omega_{\max}$, $t\ge0{,}15$~s. Como comprobación, un ajuste parabólico de $\theta(t)$ y uno log--log concuerdan con la regresión lineal en menos de $0{,}4\,\%$ para $m\ge15$~g (y en menos del $1\,\%$ en todos los casos).
 
 \paragraph{Incertidumbres.} Todas son $1\sigma$ (cobertura $\approx68\,\%$). La de $\alpha$ es el error de la pendiente; la de $I$ en cada masa se propaga con $\sigma_I^2=\sum_i(\partial I/\partial x_i\,\sigma_{x_i})^2$ sobre $\alpha$, $m$ y $r$. Para un conjunto de datos (el $I$ de las distintas masas) \textbf{el error es su desviación típica} ($n-1$), que describe la \emph{dispersión} entre masas. Como $I\propto r$ a primer orden, la incertidumbre del radio de la polea ($\sigma_r/r=\SI{6,7}{\percent}$) es común a todas las masas: no se reduce al promediar y se da aparte como error sistemático $\sigma_{\rm sist}$. La desviación respecto a la teoría se juzga con $z=(I_{\rm corr}-I_{\rm teo})/\sqrt{\sigma_{\rm disp}^2+\sigma_{\rm sist}^2+\sigma_{\rm teo}^2}$. Los valores se redondean a una cifra significativa en la incertidumbre. El anillo solo se obtiene como (disco+anillo)$-$disco con la misma masa, de modo que la inercia del sensor se cancela.
 
