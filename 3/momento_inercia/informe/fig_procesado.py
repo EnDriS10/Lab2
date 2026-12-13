@@ -18,7 +18,7 @@ fig = plt.figure(figsize=(7.0, 5.6)); gs = fig.add_gridspec(3, 1, height_ratios=
 a1 = fig.add_subplot(gs[0]); a2 = fig.add_subplot(gs[1], sharex=a1); a3 = fig.add_subplot(gs[2], sharex=a1)
 a1.plot(t, th, color='0.65', lw=1.2, label='$\\theta$ medido (bruto)'); a1.plot(t[u], th[u], color=C1, lw=1.8, label='tramo útil')
 tt = t[f]; a1.plot(tt, th[f][0]+np.polyval(p, tt-ti), 'r--', lw=1.2, label='parábola (control)')
-a2.plot(t, w, color='0.65', lw=1.2); a2.plot(t[u], w[u], color=C1, lw=1.8, label='$\\omega=\\dot\\theta$ (Savitzky–Golay)')
+a2.plot(t, w, color='0.65', lw=1.2); a2.plot(t[u], w[u], color=C1, lw=1.8, label='$\\omega=\\dot\\theta$')
 a2.plot(tt, np.polyval(c, tt), 'r-', lw=1.2, label=f'regresión lineal: $\\alpha={c[0]:.1f}$ rad/s$^2$')
 a2.axhline(0.10*wmax, color=CT, ls=':', lw=1); a2.text(t[0]+0.02, 0.10*wmax+0.8, r'$10\,\%\,\omega_{\max}$', color=CT, fontsize=8)
 a2.axhline(0.97*wmax, color='0.4', ls=':', lw=0.8); a2.text(t[0]+0.02, 0.97*wmax+0.8, r'$\omega_{\max}-3\,\%$ (umbral de caída)', color='0.3', fontsize=8)

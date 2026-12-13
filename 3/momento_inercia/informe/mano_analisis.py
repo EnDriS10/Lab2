@@ -43,7 +43,7 @@ for a in ax[0]:
     a.axvspan(0, .62, color='#bbb', alpha=.3, lw=0); a.axvspan(.62, .8, color=C2, alpha=.15, lw=0); a.axvspan(.8, 2.15, color=C1, alpha=.08, lw=0); a.axvspan(2.15, 2.34, color='#c33', alpha=.15, lw=0); a.axvspan(2.34, 4.32, color=CT, alpha=.08, lw=0)
 for a in ax[1]: a.axhline(0, c='k', lw=.6); a.set_xlabel('$t$ (s)')
 ax[0, 0].plot(t, th, 'o', ms=2.2, mfc='none', mew=.6, c='k'); ax[0, 0].set_ylabel(r'$\theta$ (rad)'); ax[0, 0].set_title('El disco gira libre y frena tras soltar el objeto', fontsize=8.5)
-ax[0, 1].plot(t, w, 'o', ms=2.6, mfc='none', mew=.6, c='k', label=r'$\omega$ (Savitzky–Golay)')
+ax[0, 1].plot(t, w, 'o', ms=2.6, mfc='none', mew=.6, c='k', label=r'$\omega$')
 for k in ('antes', 'despues', 'tarde'):
     a0, a1 = W[k]; wv, _, al, _, kk = F[k]; col = COL[k]; x = np.linspace(a0, a1, 50)
     ax[0, 1].plot(x, wv + al * (x - T0), c=col, lw=2, label={'antes': 'ajuste antes', 'despues': 'ajuste justo después', 'tarde': 'ajuste tardío'}[k])
@@ -65,7 +65,7 @@ pre = t <= 2.15
 for a in ax[0]:
     a.axvspan(0, .62, color='#bbb', alpha=.3, lw=0); a.axvspan(.62, .8, color=C2, alpha=.15, lw=0); a.axvspan(.8, 2.15, color=C1, alpha=.08, lw=0)
 for a in ax[1]: a.axhline(0, c='k', lw=.6); a.set_xlabel('$t$ (s)')
-ax[0, 0].plot(t[pre], w[pre], 'o', ms=2.6, mfc='none', mew=.6, c='k', label=r'$\omega$ (Savitzky–Golay)')
+ax[0, 0].plot(t[pre], w[pre], 'o', ms=2.6, mfc='none', mew=.6, c='k', label=r'$\omega$')
 xx = np.linspace(0.62, 2.15, 60); ax[0, 0].plot(xx, wv + al * (xx - T0), c=C2, lw=.8, ls='--')
 xf = np.linspace(a0, a1, 50); ax[0, 0].plot(xf, wv + al * (xf - T0), c=C1, lw=2, label=r'ajuste en giro libre ($\alpha$ cte)')
 ax[0, 0].set_ylabel(r'$\omega$ (rad/s)'); ax[0, 0].set_title('Tras el empujón $\\omega$ decae de forma lineal', fontsize=8.5); ax[0, 0].legend(fontsize=6.5, loc='center right')
