@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage[dvipsnames]{xcolor}\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,caption,subcaption,siunitx,float,geometry,hyperref,microtype}
+\geometry{margin=2.4cm}\sisetup{locale=FR}
+\captionsetup{font=small,labelfont=bf}\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\graphicspath{{figs/}}\input{numeros}\input{numeros_mano}\renewcommand{\abstractname}{Resumen}\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}\renewcommand{\appendixname}{Apéndice}\usepackage{ragged2e}\emergencystretch=2em
+\newcommand{\tb}[1]{\begin{center}\small\input{tex/#1}\end{center}}
+\title{\textbf{Momento de inercia y momento angular}\\[2pt]\large Práctica L3-1 -- Técnicas Experimentales II}
+\author{César Endris Acosta Martínez\\ Grado en Física, Universidad Autónoma de Madrid}
+\date{Diciembre de 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Se mide el momento de inercia de un disco y de un conjunto disco+anillo con un sensor rotatorio PASCO, acelerando el sistema con una masa colgante (5--50~g) en dos series independientes (38 registros). La aceleración angular se obtiene por regresión lineal de $\omega(t)$ ($R^2>0{,}98$). Sin corregir, el momento de inercia depende de la masa colgante por la fricción seca del eje; con un par de fricción constante se obtiene $I_{\rm disco}=(\IcorrDisco)\times10^{-4}$ e $I_{\rm anillo}=(\IcorrSolo)\times10^{-4}~\mathrm{kg\,m^2}$ ($1\sigma$), un $\sim$7\,\% por encima de la teoría en ambos casos. Además se hace girar el disco a mano y se deja caer sobre él un objeto: el momento angular antes y después del impacto coincide dentro de la incertidumbre ($\mvardespues\pm\msvardespues\,\%$).
+\end{abstract}
+
+\section{Objetivo}
+Determinar el momento de inercia $I$ de un disco y de un anillo, compararlo con el valor teórico, estudiar si $I$ depende de la masa colgante empleada, y analizar el movimiento del disco girado a mano y tras la caída de un objeto sobre él (conservación del momento angular).
+
+\section{Fundamento teórico}
+Para un sólido rígido que gira en torno a un eje fijo, $\tau=I\alpha$ y el momento angular es $L=I\omega$, con $\mathrm{d}L/\mathrm{d}t=\tau_{\rm ext}$. Los momentos de inercia teóricos son
+\begin{align}
+I_{\rm disco}&=\tfrac12 M_d R^2, & I_{\rm anillo}&=\tfrac12 M_a\,(R_1^2+R_2^2),\label{eq:teo}
+\end{align}
+con $R$ el radio del disco y $R_1,R_2$ los radios interior y exterior del anillo; el conjunto tiene $I=I_{\rm disco}+I_{\rm anillo}$.
+
+\paragraph{Masa colgante.} Una masa $m$ cuelga de un hilo enrollado en una polea de radio $r$ solidaria al eje:
+\begin{equation}
+mg-T=ma,\qquad T r=I\alpha,\qquad a=\alpha r \;\Rightarrow\; I=\frac{r^2 m\,(g-a)}{a}=\frac{r\,m\,(g-\alpha r)}{\alpha}.\label{eq:I}
+\end{equation}
+\paragraph{Fricción seca.} El eje real presenta un par resistente aproximadamente constante $\tau_f$: $\tau=I\alpha+\tau_f$ con $\tau=rm(g-\alpha r)$. La ec.~\eqref{eq:I} sobreestima entonces $I$ en $\tau_f/\alpha$:
+\begin{equation}
+I_{\rm corr}=\frac{\tau-\tau_f}{\alpha}=I-\frac{\tau_f}{\alpha}.\label{eq:Icorr}
+\end{equation}
+Como $\alpha$ crece con $m$, el sesgo es grande a masas pequeñas. Un ajuste lineal $\tau(\alpha)$ da $I$ (pendiente) y $\tau_f$ (ordenada). La masa de equilibrio $m_{\rm eq}=\tau_f/(gr)$ es la que apenas vence la fricción, y $\tau_f/\tau$ mide su peso relativo.
+
+\paragraph{Giro libre y colisión.} Sin masa colgante, el disco solo recibe el par de la mano (variable) y, soltado, el de fricción:
+\begin{equation}
+I\frac{\mathrm{d}\omega}{\mathrm{d}t}=-\tau_f\;\Rightarrow\;\omega(t)=\omega_0-\frac{\tau_f}{I}\,t\quad(\alpha=\text{cte}<0).\label{eq:libre}
+\end{equation}
+Mientras actúa la mano $\tau_{\rm ext}\neq0$ y $L$ no se conserva ni $\alpha$ es constante. Si cae un objeto de momento de inercia $I_o$ sobre el disco y queda adherido, las fuerzas del impacto son internas al sistema disco+objeto y, al ser el impacto muy breve, $\tau_f\Delta t\ll L$; entonces
+\begin{equation}
+I\,\omega_b=(I+I_o)\,\omega_a\;\Rightarrow\;\omega_a=\frac{I}{I+I_o}\,\omega_b,\qquad \frac{\Delta L}{L}=\frac{L_a-L_b}{L_b}\approx0.\label{eq:cons}
+\end{equation}
+La energía cinética \emph{no} se conserva (choque inelástico: se disipa en el deslizamiento hasta alcanzar la velocidad común): $\Delta E/E=-I_o/(I+I_o)$.
+
+\section{Montaje y método}
+El sensor rotatorio PASCO registra $\theta(t)$ a 50~Hz (resolución 0,004~rad). El disco se monta sobre el eje y el anillo sobre el disco. La masa cuelga del hilo, enrollado en la polea de radio $r$.
+\begin{table}[H]\centering\small
+\begin{tabular}{l r l}\toprule Magnitud & Valor & Origen de la incertidumbre\\\midrule
+Masa del disco $M_d$ & \SI{120,4(1)}{g} & resolución de la balanza\\ Masa del anillo $M_a$ & \SI{469,3(1)}{g} & ídem\\
+Radio del disco $R$ & \SI{47,50(5)}{mm} & diámetro con resolución 0,1~mm\\ Radio interior $R_1$ & \SI{22,50(5)}{mm} & ídem\\
+Radio exterior $R_2$ & \SI{38,50(5)}{mm} & ídem\\ Radio de la polea $r$ & \SI{15,0(10)}{mm} & estimación (hilo enrollado)\\ \bottomrule\end{tabular}
+\caption{Parámetros geométricos y másicos, con su incertidumbre ($1\sigma$) y su justificación.}\end{table}
+Con la ec.~\eqref{eq:teo}: $I_{\rm disco}=(\IteoDisco)\times10^{-4}$, $I_{\rm anillo}=(\IteoSolo)\times10^{-4}$ e $I_{\rm disco+anillo}=(\IteoAnillo)\times10^{-4}~\mathrm{kg\,m^2}$.
+
+\paragraph{Procesado.} Cada registro se recorta automáticamente (tiempo muerto inicial y tramo posterior al choque con el suelo). $\omega$ proviene de un filtro Savitzky--Golay (ventana 0,24~s, orden 3) y $\alpha$ de la regresión lineal de $\omega(t)$ en la ventana $\omega\ge10\,\%\,\omega_{\max}$, $t\ge0{,}15$~s. Como comprobación, un ajuste parabólico de $\theta(t)$ y uno log--log concuerdan con la regresión lineal en menos del 0,3\,\%.
+
+\paragraph{Incertidumbres.} Todas son $1\sigma$ (cobertura $\approx68\,\%$). La de $\alpha$ es el error de la pendiente; la de $I$ se propaga con $\sigma_I^2=\sum_i(\partial I/\partial x_i\,\sigma_{x_i})^2$ sobre $\alpha$, $m$ y $r$. Al promediar las dos series, \textbf{el error de un conjunto de datos es su desviación típica} ($n-1$), que describe la dispersión entre series (no es la desviación de la media $s/\sqrt n$). Los valores se redondean a una cifra significativa en la incertidumbre. El anillo solo se obtiene como (disco+anillo)$-$disco con la misma masa, de modo que la inercia del sensor se cancela.
+
+\section{Resultados}
+\subsection{Registros de $\theta(t)$ y $\omega(t)$}
+\begin{figure}[H]\centering\includegraphics[width=.92\linewidth]{fig_theta_omega_run1.pdf}\caption{Run 1: $\theta$ y $\omega$ crecen de forma regular y más rápido cuanto mayor es la masa colgante (disco arriba, disco+anillo abajo). Origen de tiempos: inicio de la ventana de ajuste.}\label{fig:t1}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.92\linewidth]{fig_theta_omega_run2.pdf}\caption{Igual que la Fig.~\ref{fig:t1} para el Run 2 (se omite el registro anómalo de 25~g del disco).}\end{figure}
+$\omega(t)$ es lineal, con pendiente creciente con $m$: la aceleración angular es constante hasta el impacto de la masa en el suelo.
+\begin{figure}[H]\centering\includegraphics[width=.9\linewidth]{fig_regresion_ejemplo.pdf}\caption{Ejemplo (disco, 30~g, Run 1): la recta describe $\omega(t)$ y la parábola $\theta(t)$ con residuos pequeños y sin estructura, salvo el comienzo.}\end{figure}
+
+\subsection{Pesos y aceleraciones angulares}
+Las Tablas~\ref{tab:ad} y~\ref{tab:aa} recogen $P=mg$ y $\alpha\pm\sigma_\alpha$ con su $R^2$ (mediana $R^2=\Rmed$, mínimo $\Rmin$).
+\begin{table}[H]\centering\caption{Disco: $\alpha$ por masa y serie. $^*$ excluida (5~g); $^\dagger$ registro anómalo.}\label{tab:ad}\tb{tab_alpha_disco.tex}\end{table}
+\begin{table}[H]\centering\caption{Disco+anillo: $\alpha$ por masa y serie.}\label{tab:aa}\tb{tab_alpha_anillo.tex}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.75\linewidth]{fig_alpha_vs_m.pdf}\caption{$\alpha$ frente a $m$. El modelo con fricción (discontinua) describe los datos; sin fricción (punteada) los sobreestima a masas pequeñas.}\end{figure}
+
+\subsection{Momento de inercia experimental y esperado}
+Las Tablas~\ref{tab:abcdd} y~\ref{tab:abcda} dan, por masa, el peso, $\alpha$, $I$ experimental (con y sin corrección de fricción) y $I$ esperado (media de las dos series; si hay una sola no se da error).
+\begin{table}[H]\centering\caption{Disco: pesos, $\alpha$, $I$ experimental e $I$ esperado. $^\ddagger$ una sola serie.}\label{tab:abcdd}\tb{tab_abcd_disco.tex}\end{table}
+\begin{table}[H]\centering\caption{Disco+anillo: pesos, $\alpha$, $I$ experimental e $I$ esperado.}\label{tab:abcda}\tb{tab_abcd_anillo.tex}\end{table}
+\begin{table}[H]\centering\caption{Resumen final ($10^{-4}$~kg\,m$^2$). $\Delta$: desviación de la media corregida respecto a la teoría.}\label{tab:fin}\tb{tab_final.tex}\end{table}
+
+\subsection{Dependencia con la masa colgante}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_I_vs_m.pdf}\caption{Sin corregir (arriba) $I$ disminuye al aumentar $m$; corregida de fricción (abajo) es constante. Banda gris: media $\pm\sigma$; línea verde: teoría; 5~g (hueco): excluido.}\label{fig:Im}\end{figure}
+Sin corregir, $I$ \textbf{no} es independiente de $m$: decrece al aumentar $m$ (Fig.~\ref{fig:Im}, arriba), porque el sesgo $\tau_f/\alpha$ pesa más con $\alpha$ pequeña. Corregida la fricción (abajo), $I$ es constante dentro de la incertidumbre y las dos series concuerdan.
+
+\subsection{Fricción seca, masa de equilibrio y exclusión de 5~g}
+\begin{center}\small\resizebox{\linewidth}{!}{\input{tex/tab_friccion.tex}}\end{center}
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{fig_tau_alpha.pdf}\caption{$\tau$ frente a $\alpha$ es una recta: la pendiente es $I$ y la ordenada $\tau_f$ (distinta en cada serie).}\end{figure}
+La fricción es $\sim\tauRatioDisco$ veces mayor en el Run 2 ($\tau_f$ del disco: $(\tauUnoDisco)$ frente a $(\tauDosDisco)$~mN\,m), un cambio sistemático entre series que la repetición no elimina. En el Run 1 el disco con 5~g tiene $m/m_{\rm eq}=\cincoRazonDisco$, $\tau_f/\tau=\cincoFracDisco\,\%$ y un sesgo de $I$ del $+\cincoSesgoDisco\,\%$; con disco+anillo, $\tau_f/\tau=\cincoFracAnillo\,\%$ y sesgo $+\cincoSesgoAnillo\,\%$. Se excluyen por ello las masas con $\tau_f/\tau>25\,\%$.
+\begin{table}[H]\centering\caption{Masas bajas: criterio de exclusión.}\tb{tab_exclusion.tex}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.75\linewidth]{fig_friccion_fraccion.pdf}\caption{La fracción de par perdida por fricción cae al aumentar $m$; umbral del 25\,\%.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{fig_resumen_I.pdf}\caption{La corrección de fricción acerca $I$ a la teoría y reduce la dispersión (Run 1, Run 2 y media).}\end{figure}
+El registro de 25~g del disco en el Run 2 ($\alpha=\alphaAnom$~rad/s$^2$ frente a $\alphaTreinta$ con 30~g) es anómalo ($z_{\rm loo}=\zAnom$) y se descarta.
+
+\subsection{Disco girado a mano y caída de un objeto}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_mano.pdf}\caption{Disco girado a mano: tras el empujón $\omega$ decae linealmente (fricción) y, al caer el objeto, se reduce a $\sim1/4$ en $\sim0{,}15$~s. Líneas: ajustes parabólicos de $\theta(t)$ en cada tramo, extrapolados al instante del impacto ($t_0=2{,}24$~s).}\label{fig:mano}\end{figure}
+\textbf{Qué ocurre con el tiempo.} El registro (Fig.~\ref{fig:mano}) tiene cuatro fases. (i) Hasta $0{,}6$~s la mano mueve el disco adelante y atrás. (ii) Entre $0{,}62$ y $0{,}8$~s un empujón lo acelera hasta $\omega_{\max}\approx\mwmax$~rad/s con una aceleración de pico $\sim\malphapico$~rad/s$^2$. (iii) Soltado el disco, $\omega$ decae linealmente con $\alpha=-(\malphaantes\pm\msalphaantes)$~rad/s$^2$ (ec.~\eqref{eq:libre}), de donde $\tau_f=I\,|\alpha|=\mtauantes$~mN\,m, compatible con el del ajuste del Run 2 ($(\tauDosDisco)$~mN\,m). (iv) A $t\approx2{,}2$~s el objeto cae y $\omega$ se desploma; después el conjunto gira libre y frena con $\alpha=-\malphatarde$~rad/s$^2$.
+
+\textbf{¿Aceleración constante? ¿Se conserva $L$?} Durante el empujón la aceleración \emph{no} es constante (crece y decae en $\sim0{,}2$~s) y $L$ no se conserva: hay un par externo, el de la mano. En el giro libre $\alpha$ es constante, pero pequeña y negativa: $L$ disminuye por el par de fricción a un ritmo $|\alpha|/\omega\approx11\,\%$ por segundo, por lo que sólo se conserva aproximadamente en escalas de décimas de segundo.
+
+\textbf{Valores de $L$ y variación relativa.} Con $\omega$ extrapolada a $t_0$ en cada tramo y los momentos de inercia experimentales corregidos ($I_{\rm disco}=\mIdisc\times10^{-4}$, $I_{\rm disco+anillo}=\mIdiscanillo\times10^{-4}$~kg\,m$^2$; se supone que el objeto es el anillo):
+\begin{table}[H]\centering\small
+\begin{tabular}{l c c c c}\toprule Instante & $\omega$ (rad/s) & $I$ ($10^{-4}$ kg\,m$^2$) & $L$ ($10^{-3}$ kg\,m$^2$/s) & $\Delta L/L$ (\%)\\\midrule
+Antes del impacto & $\mwantes\pm\mswantes$ & \mIdisc & $\mLantes\pm\msLantes$ & --\\
+Justo después (2,34--2,50~s) & $\mwdespues\pm\mswdespues$ & \mIdiscanillo & $\mLdespues\pm\msLdespues$ & $\mvardespues\pm\msvardespues$\\
+Tardío (2,60--4,32~s) & $\mwtarde\pm\mswtarde$ & \mIdiscanillo & $\mLtarde\pm\msLtarde$ & $\mvartarde\pm\msvartarde$\\\bottomrule\end{tabular}
+\caption{Momento angular antes y después de soltar el objeto. Incertidumbres: ajuste de $\omega$ y de $I$ (en cuadratura).}\label{tab:L}\end{table}
+Justo después del impacto, $L$ se conserva ($\Delta L/L=\mvardespues\pm\msvardespues\,\%$, compatible con 0). Además, la conservación predice $I_o=I(\omega_b/\omega_a-1)=\mIobjdespues\times10^{-4}$~kg\,m$^2$, frente a $\mIobjteo\times10^{-4}$ del anillo: $\omega_b/\omega_a=\mratiodespues$ (teórico $\mratioteo$). La energía cinética sí se pierde: $\Delta E/E=-I_o/(I+I_o)\approx-76\,\%$ (choque inelástico). \textbf{Sin embargo}, a $t\approx2{,}5$~s $\omega$ cae otra vez ($\sim5{,}9\to4{,}9$~rad/s): el ajuste tardío da $\Delta L/L=\mvartarde\pm\msvartarde\,\%$. La fricción por sí sola no lo explica (el tramo posterior es recto y con $\alpha_{\rm tarde}$ pequeña), así que la causa es un segundo suceso (deslizamiento o rebote del objeto, o roce con la mano) que no puedo identificar con estos datos. Por tanto la conservación de $L$ se verifica en el instante del impacto, no en el tramo posterior.
+
+\section{Discusión}
+\paragraph{Sistemáticos.} La corrección de fricción reduce la desviación respecto a la teoría de $\DifSinDisco\,\%$ a $\DifCorrDisco\,\%$ en el disco y de $\DifSinSolo\,\%$ a $\DifCorrSolo\,\%$ en el anillo. Persiste un exceso común de $\sim7\,\%$ en disco, disco+anillo y anillo solo (ajuste conjunto: $\DifConjSolo\,\%$ en el anillo). Es un error \emph{sistemático} (el mismo signo y tamaño en todo), no aleatorio: precisión alta pero exactitud limitada. Sugiere un factor multiplicativo, como un radio efectivo de polea distinto de 15~mm (haría falta $\sim14$~mm), el espesor del hilo o la inercia de la polea; queda como hipótesis sin comprobar. La inercia del sensor, estimada como $I_{\rm corr,disco}-I_{\rm teo}$, es $(\Isensor)\times10^{-6}~\mathrm{kg\,m^2}$, con la incertidumbre grande y contaminada por ese exceso.
+\paragraph{Aleatorios.} La dispersión entre series (p.~ej.\ $\sigma$ del Run 2 mayor que la del Run 1) refleja el cambio de fricción entre series y el menor número de masas válidas.
+
+\section{Conclusiones}
+\begin{itemize}
+\item $I_{\rm disco}=(\IcorrDisco)\times10^{-4}$, $I_{\rm disco+anillo}=(\IcorrAnillo)\times10^{-4}$ e $I_{\rm anillo}=(\IcorrSolo)\times10^{-4}~\mathrm{kg\,m^2}$ (fricción corregida, media de dos series, $1\sigma$); teoría: $\IteoDisco$, $\IteoAnillo$ y $\IteoSolo$.
+\item Sin corregir, $I$ depende de $m$ por la fricción seca; corregida, es constante. Excluir 5~g está justificado cuantitativamente.
+\item Queda un $\sim7\,\%$ sistemático sin explicar.
+\item En el giro a mano, $\alpha$ no es constante bajo la mano; tras soltar, el disco frena con $\tau_f\approx\mtauantes$~mN\,m. Al caer el objeto, $L$ se conserva en el impacto ($\mvardespues\pm\msvardespues\,\%$) y la energía no.
+\end{itemize}
+
+\appendix\section{Momento de inercia por serie y masa ($10^{-4}$~kg\,m$^2$)}
+\begin{table}[H]\centering\caption{Disco.}\tb{tab_ap_I_disco.tex}\end{table}
+\begin{table}[H]\centering\caption{Disco+anillo.}\tb{tab_ap_I_anillo.tex}\end{table}
+\begin{table}[H]\centering\caption{Anillo solo.}\tb{tab_ap_I_anillo_solo.tex}\end{table}
+\end{document}

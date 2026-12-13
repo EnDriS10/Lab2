@@ -22,3 +22,7 @@
 - Teoría (sin sensor): disco ½MR², anillo ½M(R1²+R2²).
 - Excluidos de medias/gráficas: 5 g (rozamiento domina; Run 1) y disco 25 g de la Run 2 (anómalo: α mayor que la de 30 g; z = −14).
 - Run 2 pegadas como texto (disco 25, 30, 40, 45, 50; anillo 40, 45, 50): se guardó desde el reposo previo hasta justo tras el choque.
+
+## Informes (diciembre 2026)
+- `informe/`: informe con **solo la Run 1** (scripts `run1_datos.py`, `tablas_informe.py`, `fig_informe.py`, `mano_analisis.py`; ejecutar desde la raíz, en ese orden, y `latexmk -pdf informe.tex` dentro de `informe/`).
+- `informe_BothRuns/`: versión anterior con las dos series (Run 1 y Run 2); sus scripts escriben en `informe_BothRuns/`.
