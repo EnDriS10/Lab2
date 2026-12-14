@@ -38,12 +38,12 @@ for obj in ('disco', 'anillo'):
     L += [r'\bottomrule', r'\end{tabular}']; tex(f'tab_abcd_{obj}.tex', '\n'.join(L))
 
 # ---------------- Resumen final
-L = [r'\begin{tabular}{l c c c c c c}', r'\toprule',
-     r'Objeto & $I_{\rm sin\,corr}$ & $I_{\rm corr}\pm\sigma_{\rm disp}$ & $\sigma_{\rm sist}$ ($r$) & $I_{\rm teórico}$ & $\Delta$ (\%) & $z$ \\', r'\midrule']
+L = [r'\begin{tabular}{l c c c c}', r'\toprule',
+     r'Objeto & $I_{\rm sin\,corr}$ & $I_{\rm corr}\pm\sigma_{\rm disp}$ & $I_{\rm teórico}$ & $\Delta$ (\%) \\', r'\midrule']
 RS = {k: resumen(k) for k in ('disco', 'anillo', 'anillo_solo')}
 for k in RS:
     r = RS[k]
-    L.append(f'{NOM[k]} & {fe(r["I"], r["sI"], 1e-4)} & {fe(r["Ic"], r["sIc"], 1e-4)} & ${r["sist"]/1e-4:.1f}$ & {fe(r["teo"], r["steo"], 1e-4)} & ${r["dif"]:+.1f}$ & ${r["z"]:.1f}$ \\\\')
+    L.append(f'{NOM[k]} & {fe(r["I"], r["sI"], 1e-4)} & {fe(r["Ic"], r["sIc"], 1e-4)} & {fe(r["teo"], r["steo"], 1e-4)} & ${r["dif"]:+.1f}$ \\\\')
 L += [r'\bottomrule', r'\end{tabular}']; tex('tab_final.tex', '\n'.join(L))
 
 # ---------------- Fricción y equilibrio
@@ -74,15 +74,15 @@ M = {}
 def mac(n, v): M[n] = v
 for key, K in (('disco', 'Disco'), ('anillo', 'Anillo'), ('anillo_solo', 'Solo')):
     r = RS[key]
-    mac(f'Isin{K}', fe(r['I'], r['sI'], 1e-4, False)); mac(f'Icorr{K}', fe(r['Ic'], r['sIc'], 1e-4, False)); mac(f'Isist{K}', f'{r["sist"]/1e-4:.1f}'.replace('.', ','))
-    mac(f'Iteo{K}', fe(r['teo'], r['steo'], 1e-4, False)); mac(f'DifCorr{K}', f'{r["dif"]:+.0f}'); mac(f'DifSin{K}', f'{r["dif_sin"]:+.0f}'); mac(f'z{K}', f'{r["z"]:.1f}'); mac(f'nMasas{K}', str(r['n']))
+    mac(f'Isin{K}', fe(r['I'], r['sI'], 1e-4, False)); mac(f'Icorr{K}', fe(r['Ic'], r['sIc'], 1e-4, False)); 
+    mac(f'Iteo{K}', fe(r['teo'], r['steo'], 1e-4, False)); mac(f'DifCorr{K}', f'{r["dif"]:+.0f}'); mac(f'DifSin{K}', f'{r["dif_sin"]:+.0f}'); mac(f'nMasas{K}', str(r['n']))
 for o, K in (('disco', 'Disco'), ('anillo', 'Anillo')):
     f = fric[o]; e = equil[o]
     mac(f'tau{K}', fe(f['tau_f'] * 1e3, f['s_tau_f'] * 1e3, 1, False)); mac(f'meq{K}', fe(e['m_eq_g'], e['s_m_eq_g'], 1, False)); mac(f'Ifit{K}', fe(f['I_fr'], f['s_I_fr'], 1e-4, False))
     x = d[(d.masa_g == 5) & (d.objeto == o)].iloc[0]
     mac(f'cincoFrac{K}', f'{x.frac_fric_pct:.0f}'); mac(f'cincoRazon{K}', f'{x.m_sobre_meq:.1f}'); mac(f'cincoSesgo{K}', f'{x.sesgo_I_pct:.0f}')
 x = d[(d.masa_g == 10) & (d.objeto == 'anillo')].iloc[0]; mac('diezFracAnillo', f'{x.frac_fric_pct:.0f}')
-Is, sIs = RS['disco']['Ic'] - TEO['disco'], math.hypot(RS['disco']['stot'], 0)
+Is, sIs = RS['disco']['Ic'] - TEO['disco'], math.hypot(RS['disco']['sIc'], RS['disco']['steo'])
 mac('Isensor', fe(Is, sIs, 1e-6, False))
 r_necesario = R * TEO['disco'] / RS['disco']['Ic'] * 1e3; mac('rNecDisco', f'{r_necesario:.1f}'.replace('.', ','))
 mac('sigRrel', f'{SR/R*100:.1f}'.replace('.', ','))

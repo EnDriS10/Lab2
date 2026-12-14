@@ -27,3 +27,5 @@
 - `informe/`: informe con **solo la Run 1** (scripts `run1_datos.py`, `tablas_informe.py`, `fig_informe.py`, `mano_analisis.py`; ejecutar desde la raíz, en ese orden, y `latexmk -pdf informe.tex` dentro de `informe/`).
 - `informe_BothRuns/`: versión anterior con las dos series (Run 1 y Run 2); sus scripts escriben en `informe_BothRuns/`.
 - Nota: `informe/` usa r = 14 mm para la polea (constante `R` en `informe/run1_datos.py`, que recalcula I, τ_f, m_eq y los criterios de exclusión a partir de α); `informe_BothRuns/` usa r = 15 mm.
+
+- informe/: versión del usuario (hasta Montaje) + Resultados/Discusión actualizados: se elimina el estadístico z y la columna σ_sist de las tablas; la incertidumbre del radio de la polea se discute cualitativamente.
