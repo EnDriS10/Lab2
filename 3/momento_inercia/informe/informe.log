@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.4)  14 DEC 2026 12:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.4)  14 DEC 2026 12:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -592,7 +592,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
  [1
 
 {C:/Users/cesar/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<figs/fig_procesado.pdf, id=95, 440.66292pt x 355.97617pt>
+<figs/fig_procesado.pdf, id=75, 440.66292pt x 355.97617pt>
 File: figs/fig_procesado.pdf Graphic file (type pdf)
 <use figs/fig_procesado.pdf>
 Package pdftex.def Info: figs/fig_procesado.pdf  used on input line 75.
@@ -625,18 +625,18 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 82.
 
-<figs/fig_theta_omega.pdf, id=194, 422.9298pt x 347.36563pt>
+<figs/fig_theta_omega.pdf, id=174, 422.9298pt x 347.36563pt>
 File: figs/fig_theta_omega.pdf Graphic file (type pdf)
 <use figs/fig_theta_omega.pdf>
 Package pdftex.def Info: figs/fig_theta_omega.pdf  used on input line 84.
 (pdftex.def)             Requested size: 345.70125pt x 283.94589pt.
-<figs/fig_regresion_ejemplo.pdf, id=196, 440.66292pt x 244.68034pt>
+<figs/fig_regresion_ejemplo.pdf, id=176, 440.66292pt x 244.68034pt>
 File: figs/fig_regresion_ejemplo.pdf Graphic file (type pdf)
 <use figs/fig_regresion_ejemplo.pdf>
 Package pdftex.def Info: figs/fig_regresion_ejemplo.pdf  used on input line 87.
 (pdftex.def)             Requested size: 359.52873pt x 199.63112pt.
 (tex/tab_alpha.tex) [4 <./figs/fig_theta_omega.pdf> <./figs/fig_regresion_ejemplo.pdf>]
-<figs/fig_alpha_vs_m.pdf, id=316, 447.81464pt x 303.56778pt>
+<figs/fig_alpha_vs_m.pdf, id=296, 447.81464pt x 303.56778pt>
 File: figs/fig_alpha_vs_m.pdf Graphic file (type pdf)
 <use figs/fig_alpha_vs_m.pdf>
 Package pdftex.def Info: figs/fig_alpha_vs_m.pdf  used on input line 95.
@@ -653,115 +653,97 @@ LaTeX Warning: Command \' invalid in math mode on input line 110.
 LaTeX Warning: Command \' invalid in math mode on input line 3.
 
 )
-<figs/fig_I_vs_m.pdf, id=411, 530.62553pt x 356.29584pt>
+<figs/fig_I_vs_m.pdf, id=391, 530.62553pt x 356.29584pt>
 File: figs/fig_I_vs_m.pdf Graphic file (type pdf)
 <use figs/fig_I_vs_m.pdf>
 Package pdftex.def Info: figs/fig_I_vs_m.pdf  used on input line 113.
 (pdftex.def)             Requested size: 377.97006pt x 253.8036pt.
  [6] (tex/tab_friccion.tex) [7 <./figs/fig_I_vs_m.pdf>]
-<figs/fig_tau_alpha.pdf, id=529, 454.02533pt x 303.85106pt>
+<figs/fig_tau_alpha.pdf, id=509, 454.02533pt x 303.85106pt>
 File: figs/fig_tau_alpha.pdf Graphic file (type pdf)
 <use figs/fig_tau_alpha.pdf>
 Package pdftex.def Info: figs/fig_tau_alpha.pdf  used on input line 124.
 (pdftex.def)             Requested size: 331.87375pt x 222.1108pt.
  (tex/tab_exclusion.tex)
-<figs/fig_friccion_fraccion.pdf, id=532, 316.23393pt x 210.50743pt>
+<figs/fig_friccion_fraccion.pdf, id=512, 316.23393pt x 210.50743pt>
 File: figs/fig_friccion_fraccion.pdf Graphic file (type pdf)
 <use figs/fig_friccion_fraccion.pdf>
 Package pdftex.def Info: figs/fig_friccion_fraccion.pdf  used on input line 129.
 (pdftex.def)             Requested size: 285.77744pt x 190.24187pt.
  [8 <./figs/fig_tau_alpha.pdf> <./figs/fig_friccion_fraccion.pdf>]
-<figs/fig_resumen_I.pdf, id=676, 510.94542pt x 204.53653pt>
+<figs/fig_resumen_I.pdf, id=656, 510.94542pt x 204.53653pt>
 File: figs/fig_resumen_I.pdf Graphic file (type pdf)
 <use figs/fig_resumen_I.pdf>
 Package pdftex.def Info: figs/fig_resumen_I.pdf  used on input line 133.
 (pdftex.def)             Requested size: 424.05934pt x 169.75589pt.
-<figs/fig_mano_libre.pdf, id=679, 520.34402pt x 332.44202pt>
+<figs/fig_mano_libre.pdf, id=659, 520.34402pt x 332.44202pt>
 File: figs/fig_mano_libre.pdf Graphic file (type pdf)
 <use figs/fig_mano_libre.pdf>
 Package pdftex.def Info: figs/fig_mano_libre.pdf  used on input line 137.
 (pdftex.def)             Requested size: 391.79755pt x 250.32512pt.
  [9 <./figs/fig_resumen_I.pdf> <./figs/fig_mano_libre.pdf>]
-<figs/fig_mano.pdf, id=817, 520.34402pt x 332.44202pt>
+<figs/fig_mano.pdf, id=797, 520.34402pt x 332.44202pt>
 File: figs/fig_mano.pdf Graphic file (type pdf)
 <use figs/fig_mano.pdf>
 Package pdftex.def Info: figs/fig_mano.pdf  used on input line 142.
 (pdftex.def)             Requested size: 391.79755pt x 250.32512pt.
  [10 <./figs/fig_mano.pdf>] [11]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 184.
+(Font)              <14.4> on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 184.
+(hyperref)                removing `math shift' on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 184.
+(hyperref)                removing `superscript' on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 184.
+(hyperref)                removing `math shift' on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 184.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 1.82538pt
-(hyperref)                removed on input line 184.
+(hyperref)                removed on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 184.
+(hyperref)                removing `math shift' on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 184.
+(hyperref)                removing `superscript' on input line 174.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 184.
+(hyperref)                removing `math shift' on input line 174.
 
-[12]
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 189.
-See the caption package documentation for explanation.
-
-(tex/tab_ap_I_disco.tex)
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 190.
-See the caption package documentation for explanation.
-
-(tex/tab_ap_I_anillo.tex)
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 191.
-See the caption package documentation for explanation.
-
-(tex/tab_ap_I_anillo_solo.tex) [13] (informe.aux)
+(tex/tab_ap_I_disco.tex) (tex/tab_ap_I_anillo.tex) (tex/tab_ap_I_anillo_solo.tex) [12] (informe.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `informe.out' has not changed.
-(rerunfilecheck)             Checksum: 1BDD7F7F278CA8CE64D2A94468998310;3530.
+(rerunfilecheck)             Checksum: 4F1130EC664A03EB95404AD8679C0721;2085.
  ) 
 Here is how much of TeX's memory you used:
- 19435 strings out of 467310
- 377319 string characters out of 5402814
- 809718 words of memory out of 5000000
- 48329 multiletter control sequences out of 15000+600000
- 724661 words of font info for 214 fonts, out of 8000000 for 9000
+ 19419 strings out of 467310
+ 377130 string characters out of 5402814
+ 809814 words of memory out of 5000000
+ 48323 multiletter control sequences out of 15000+600000
+ 724578 words of font info for 213 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  74i,12n,84p,1427b,1053s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/cesar/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on informe.pdf (13 pages, 706427 bytes).
+Output written on informe.pdf (12 pages, 694140 bytes).
 PDF statistics:
- 1054 PDF objects out of 1200 (max. 8388607)
- 65 named destinations out of 1000 (max. 500000)
- 51387 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 1022 PDF objects out of 1200 (max. 8388607)
+ 57 named destinations out of 1000 (max. 500000)
+ 51347 words of extra memory for PDF output out of 51595 (max. 10000000)
 

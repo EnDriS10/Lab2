@@ -155,40 +155,46 @@ Justo después del impacto $\Delta L/L=\mvardespues\pm\msvardespues\,\%$ con los
 En torno a $t\approx2{,}5$~s, $\omega$ experimenta un segundo escalón ($\sim6{,}6\to5{,}0$~rad/s) antes de estabilizarse en un frenado lineal ($\alpha_{\rm tarde}=-0{,}49$~rad/s$^2$), donde el ajuste resulta en $\Delta L/L=\mvartarde\pm\msvartarde\,\%$ ($\mvartardeT\pm\msvartardeT\,\%$ con el anillo teórico). La fricción del eje durante el transitorio ($\Delta t\approx0{,}36$~s) solo explica una pérdida del $\sim3\,\%$; el restante refleja tanto la disipación durante rebote del anillo. Por el teorema de Steiner,  $d\sim10$--$15$~mm incrementa la inercia efectiva en $M_a d^2$ ($\sim8$--$15\,\%$) reduciendo $\omega$. En conjunto, $L$ se conserva solo de forma aproximada ($\sim6$--$9\,\%$ en el acoplamiento inicial y dentro del $\sim17$--$20\,\%$ una vez alcanzado el giro solidario).
 
 \section{Discusión}
-\subsection{La fricción seca controla la dependencia con la masa colgante}
-El resultado central es que el momento de inercia calculado con la ec.~\eqref{eq:I} no es una constante del disco: sin corregir, $I$ decrece al aumentar $m$ (Fig.~\ref{fig:Im}), y lo hace de la forma que predice un par resistente constante, pues el sesgo $\tau_f/\alpha$ pesa más cuanto menor es $\alpha$. Con 5~g el disco tiene un sesgo del $+\cincoSesgoDisco\,\%$ y disco+anillo del $+\cincoSesgoAnillo\,\%$; con 50~g el sesgo es de unos pocos por ciento. Que la recta $\tau(\alpha)$ describa bien los datos (Fig.~\ref{fig:tau}), con residuos sin estructura, indica que un $\tau_f$ constante es una descripción suficiente de la fricción del eje en el intervalo de $\alpha$ explorado. Tras corregirla, $I$ es independiente de $m$ dentro de la dispersión y esta cae a $\lesssim1{,}5\,\%$: la corrección no solo desplaza los valores, también reduce su dispersión. Esto confirma que la dependencia con $m$ era un efecto sistemático del montaje y no ruido de las medidas.
+El resultado central del experimento es que el momento de inercia calculado con la ec.~\eqref{eq:I} no es una constante del disco, sino que depende de la masa colgante, y que esa dependencia la explica un toque de fricción en el eje. Sin corregir, $I$ decrece al aumentar $m$ (Fig.~\ref{fig:Im}), justo como predice un torque constante, $\tau_f/\alpha$ es más considerable cuanto menor es $\alpha$. Con 5~g es del $+\cincoSesgoDisco\,\%$ en el disco y del $+\cincoSesgoAnillo\,\%$ en disco+anillo, y con 50~g es despreciable. Como se vió en Fig.~\ref{fig:tau} $\tau_f$ constante es suficiente, para indpendizar $I_{corr}$ de $m$ dentro de la dispersión. La corrección no solo desplaza los valores sino que reduce su dispersión a $\lesssim1{,}5\,\%$. Con masas de 5 y 10~g (cercanas al equilibrio $m_{\rm eq}=\meqDisco$~g para el disco y $\meqAnillo$~g para disco+anillo ) gran parte del torque generado por la gravedad (tensión de la cuerda) se gasta en vencer la fricción. Por eso se excluyen los registros con $\tau_f/\tau>25\,\%$ dado que su $I$ depende casi por completo de la corrección. Excluirlos no cambia las conclusiones, pues la regresión $\tau(\alpha)$ usa todas las masas.
 
-La masa de equilibrio da una escala física a esto: con $m_{\rm eq}=\meqDisco$~g para el disco y $\meqAnillo$~g para disco+anillo, las masas de 5 y 10~g están a pocas veces $m_{\rm eq}$ y gran parte del par se gasta en vencer la fricción. De ahí el criterio de exclusión $\tau_f/\tau>25\,\%$: no descarta datos «malos», sino registros cuya $I$ depende casi por completo de la corrección. Excluirlos no cambia las conclusiones, ya que la regresión $\tau(\alpha)$ usa todas las masas.
+\vspace{ 0.3 cm}
+Tras corregir la fricción, la dispersión entre masas ($\lesssim1{,}5\,\%$) es menor que las desviaciones residuales respecto a la teoría (Fig.~\ref{fig:res}). El experimento logra alta precisión, pero su exactitud queda limitada por el radio de la polea ($\sigma_r/r=\sigRrel\,\%$). Por su parte, la inercia remanente del sensor y la polea ($I_{\rm corr,disco}-I_{\rm teo}\sim(\Isensor)\times10^{-6}~\mathrm{kg\,m^2}$) es aproximadamente cero y se cancela al obtener el anillo por diferencia. 
+Durante la colisón en el giro libre emergen dos limitaciones del modelo. El par de fricción del frenado libre duplica al de la regresión $\tau(\alpha)$, lo que muestra que el rozamiento del rodamiento no es una constante universal del aparato, sino que depende de la carga sobre el eje, la velocidad y el estado del montaje, debiendo calibrarse en cada serie y en la caída del objeto las desviaciones respecto a la conservación de $L$ tienen origen cinemático y geométrico, puesto que el aparente exceso inicial de $L$ indica que hay un margen en el cual el impacto sigue ocurriendo y además el anillo se desliza respecto al disco ( $I_d+I_o$ a $\omega_{\rm disco}$ termina por sobrestimar $L$ ), mientras que en tiempos donde es seguro afirmar que la coalisión terminó los datos muestran que la pieza no termina en el centro del eje (por Steiner, $d\sim10$--$15$~mm añade $M_a d^2$ a la inercia efectiva frenando el giro, cosa que se observa además en los residuos que pasan a tener la frecuencia de rotación).
 
-\subsection{Comparación con la teoría y papel del radio de la polea}
-Una vez corregida la fricción, los tres valores quedan entre $\DifCorrDisco$ y $\DifCorrSolo\,\%$ de la teoría (Fig.~\ref{fig:res}), frente a desviaciones de $\DifSinDisco$, $\DifSinAnillo$ y $\DifSinSolo\,\%$ sin corregir. La dispersión entre masas ($\lesssim1{,}5\,\%$) es menor que esas diferencias, así que la precisión no es lo que limita la comparación. Lo que la limita es el radio de la polea: como $I\propto r$ y $r$ solo se conoce con $\sigma_r/r=\sigRrel\,\%$, una diferencia de unos pocos por ciento con la teoría está dentro de lo que ese radio permite. Para ilustrarlo, el acuerdo exacto con la teoría se obtendría con $r=\rNecDisco$~mm para el disco y $r=\rNecAnillo$~mm para disco+anillo, ambos dentro de $14\pm1$~mm. Cualitativamente, por tanto, los resultados son compatibles con la teoría; para afirmar algo más fino habría que medir $r$ mejor, por ejemplo con un calibre sobre el hilo enrollado.
-
-Un segundo punto es la inercia del propio sensor y de la polea, que forman parte del sistema giratorio. Estimada como $I_{\rm corr,disco}-I_{\rm teo}$ resulta $(\Isensor)\times10^{-6}~\mathrm{kg\,m^2}$, es decir, del orden de la diferencia con la teoría y mucho menor que la del anillo. Esto explica por qué se da el disco como «disco (+ sensor)», y por qué el anillo solo, obtenido como diferencia (disco+anillo)$-$disco a igual masa, es la medida más limpia: la inercia del sensor se cancela en esa resta.
-
-\subsection{Procesamiento de los datos}
-El recorte automático de los registros y la ventana de ajuste son una fuente posible de error, pero las comprobaciones lo acotan: la parábola de $\theta(t)$ y el ajuste log--log, que no dependen de la derivada numérica, dan la misma $\alpha$ con diferencias de menos del $1\,\%$ en todos los casos y $n\approx2$. Los $R^2$ de la regresión de $\omega(t)$ son muy próximos a 1 (mediana $\Rmed$, mínimo $\Rmin$). Además, $I_{\rm corr}$ no muestra tendencia con $m$ (Fig.~\ref{fig:Im}), lo que indica que el procesamiento no introduce un sesgo apreciable dependiente de la masa, aunque los registros con masas grandes son cortos (decenas de puntos) y su $\alpha$ tiene mayor error relativo.
-
-\subsection{Giro a mano y conservación del momento angular}
-En el giro libre, sin masa colgante, la aceleración no es constante mientras actúa la mano ($\tau_{\rm ext}\neq0$) y el momento angular no se conserva; soltado el disco, $\alpha$ es constante y negativa, y $L$ decrece solo por la fricción, a un ritmo del $\sim11\,\%$ por segundo. De ese decaimiento se obtiene $\tau_f=\mtauantes$~mN\,m, que es aproximadamente el doble del de la regresión $\tau(\alpha)$ ($\tauDisco$~mN\,m). Es una discrepancia que este montaje no permite resolver: la fricción del eje puede depender de las condiciones de cada medida (velocidad, carga sobre el eje, estado del montaje), de modo que el valor de $\tau_f$ debe entenderse como específico de cada serie.
-
-En la caída del objeto, la conservación de $L$ predice $\omega_b/\omega_a=(I_d+I_o)/I_d=\mratioteo$ con el anillo teórico. Se observa $\mratiodespues$, es decir, la velocidad angular baja menos de lo esperado y $L$ aumenta un $\mvardespuesT\pm\msvardespuesT\,\%$ ($\mvardespues\pm\msvardespues\,\%$ con los $I$ experimentales). No es compatible con cero, pero es pequeño comparado con el cambio de $\omega$ (un factor $\sim4$), de modo que $L$ se conserva de forma aproximada, y la energía cinética se pierde ($\Delta E/E\approx-76\,\%$), como corresponde a un choque inelástico. Las causas posibles del exceso son que $\omega_a$ se extrapola desde un tramo corto que empieza $0{,}1$~s después del impacto, que durante el deslizamiento hasta la velocidad común actúa el par de fricción del eje, y que el objeto no sea exactamente el anillo (con $I_o$ un $7\,\%$ menor, la conservación se cumpliría). La caída posterior de $\omega$ a $t\approx2{,}5$~s no la explica la fricción, que es pequeña en ese tramo, y debe de corresponder a un segundo suceso (deslizamiento, rebote del objeto o roce) que estos datos no permiten identificar.
-
-\subsection{Limitaciones y mejoras}
-Las principales limitaciones son (i) la incertidumbre del radio de la polea, que domina la comparación con la teoría y se reduciría midiéndola con más cuidado; (ii) la fricción, no medida de forma independiente, de modo que su valor sale de la propia regresión y su discrepancia con el giro libre queda sin explicar; y (iii) la corta duración del registro con masas grandes, que limita el número de puntos. Para el impacto convendría repetir el experimento, con un objeto de $I_o$ conocido y un sensor con más resolución temporal justo tras el choque.
+\vspace{ 0.3 cm}
+La mejora más efectiva al experimento sería caracterizar de forma independiente la fricción del eje bajo distintas cargas axiales y velocidades para acotar su variación entre series. También convendría determinar con mayor precisión el radio efectivo de la polea para reducir el error dominante, y emplear una suelta centrada junto con mayor frecuencia de muestreo para resolver el transitorio del impacto sin extrapolaciones.
 
 \section{Conclusiones}
 Con masas colgantes de 5 a 50~g, el momento de inercia calculado sin corregir depende de la masa por la fricción del eje. Sin embargo un torque de fricción constante, $\tau_f=(\tauDisco)$~mN\,m para el disco y $(\tauAnillo)$~mN\,m para disco+anillo, elimina esa dependencia. Una vez corregido, el momento es constante $I_{\rm disco}=(\IcorrDisco)\times10^{-4}$, $I_{\rm disco+anillo}=(\IcorrAnillo)\times10^{-4}$ e $I_{\rm anillo}=(\IcorrSolo)\times10^{-4}~\mathrm{kg\,m^2}$, frente a las predicciones $\IteoDisco$, $\IteoAnillo$ y $\IteoSolo$. Los tres quedan entre $\DifCorrDisco$ y $\DifCorrSolo\,\%$ de la teoría, compatibles con ella dentro de la incertidumbre del radio de la polea ($14\pm1$~mm), que domina el error.
 
-En el giro a mano, la aceleración angular no es constante bajo la mano; tras soltar, el disco frena con $\tau_f\approx\mtauantes$~mN\,m. Al caer el objeto, $\omega_b/\omega_a=\mratiodespues$ queda por debajo del valor $\mratioteo$ de la conservación del momento angular con el anillo teórico: $L$ aumenta un $\mvardespuesT\pm\msvardespuesT\,\%$ y solo se conserva aproximadamente, mientras que la energía cinética se pierde ($\sim-76\,\%$). Un descenso posterior de $\omega$ queda sin explicar.
+En el giro a mano la aceleración angular no es constante en el "manotazo", y tras soltar el disco frena con $\tau_f\approx\mtauantes$~mN\,m. Al caer el objeto, la energía cinética se pierde ($\sim-76\,\%$) y el momento angular se conserva aproximadamente, $\omega_b/\omega_a=\mratiodespues$ queda un poco por debajo de $\mratioteo$ que exige la conservación con el anillo teórico, de modo que $L$ aumenta un $\mvardespuesT\pm\msvardespuesT\,\%$. Como la fricción solo puede reducir $L$, por este exceso se culpa al objeto que aún desliza sobre el disco en el tiempo usado y a la extrapolación desde un tramo corto. El segundo escalón de $\omega$ posterior ($\Delta L/L=\mvartarde\pm\msvartarde\,\%$) se asocia al rebote del objeto y a su posición fuera del eje.
 
-\appendix\section{Momento de inercia por masa ($10^{-4}$~kg\,m$^2$)}
-\newcommand{\apt}[2]{\begin{minipage}[t]{.325\linewidth}\centering\captionsetup{width=.95\linewidth}\captionof{table}{#1}\scriptsize\resizebox{\linewidth}{!}{\input{tex/#2}}\end{minipage}}
+\vspace{ 1 cm}
+\appendix
+\section{Momento de inercia por masa ($10^{-4}$~kg\,m$^2$)}
 Las Tablas~\ref{tab:apd}, \ref{tab:apa} y~\ref{tab:aps} dan, para el disco, el disco+anillo y el anillo solo, el momento de inercia de cada masa colgante sin y con corrección de fricción; son los valores con los que se calculan las medias de la Tabla~\ref{tab:fin}.
 
-\begin{center}
-\apt{Disco ($^*$ excluida).\label{tab:apd}}{tab_ap_I_disco.tex}
-\apt{Disco+anillo.\label{tab:apa}}{tab_ap_I_anillo.tex}
-\apt{Anillo solo.\label{tab:aps}}{tab_ap_I_anillo_solo.tex}
+\vspace{ 0.3 cm}
+\begin{table}[!htb]
+\centering\small
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \caption{Disco: $I$ por masa ($^*$ excluida).}\label{tab:apd}
+  \input{tex/tab_ap_I_disco.tex}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \caption{Disco+anillo: $I$ por masa ($^*$ excluida).}\label{tab:apa}
+  \input{tex/tab_ap_I_anillo.tex}
+\end{minipage}
 
-\end{center}
+\vspace{2em}
+
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \caption{Anillo solo: $I$ por masa ($^*$ excluida).}\label{tab:aps}
+  \input{tex/tab_ap_I_anillo_solo.tex}
+\end{minipage}
+\end{table}
 \end{document}
